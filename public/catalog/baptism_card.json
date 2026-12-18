@@ -17,6 +17,15 @@
       "height": 2011,
       "defaultTextColor": "#38633B",
       "presetId": "baptism_floral_wreath",
+      "photoFrame": {
+        "xRatio": 0.5,
+        "yRatio": 0.34,
+        "widthRatio": 0.54,
+        "heightRatio": 0.387,
+        "shape": "circle",
+        "behindOverlay": false,
+        "placeholderLabel": "Add Photo"
+      },
       "textFields": [
         { "key": "header", "text": "Join For The", "xRatio": 0.5, "yRatio": 0.70, "fontSizeSp": 16, "fontName": "Handlee Regular.ttf", "color": "#222222" },
         { "key": "title", "text": "Baptism Of\nThatcher Sterling", "xRatio": 0.5, "yRatio": 0.81, "fontSizeSp": 30, "fontName": "Handlee Regular.ttf", "color": "#38633B" },
