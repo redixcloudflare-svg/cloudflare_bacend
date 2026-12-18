@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "categories": [
+    {
+      "key": "wedding_stickers",
+      "title": "Wedding",
+      "order": 1,
+      "enabled": true,
+      "includeLocal": true,
+      "tintIcon": true,
+      "stickers": []
+    },
+    {
+      "key": "birthday_stickers",
+      "title": "Birthday",
+      "order": 2,
+      "enabled": true,
+      "includeLocal": true,
+      "tintIcon": true,
+      "stickers": []
+    },
+    {
+      "key": "anniversary_stickers",
+      "title": "Anniversary",
+      "order": 3,
+      "enabled": true,
+      "includeLocal": true,
+      "tintIcon": true,
+      "stickers": []
+    },
+    {
+      "key": "house_warming_stickers",
+      "title": "New House",
+      "order": 4,
+      "enabled": true,
+      "includeLocal": true,
+      "tintIcon": true,
+      "stickers": []
+    },
+    {
+      "key": "christmas_stickers",
+      "title": "Christmas",
+      "iconUrl": "/stickers/icons/christmas.webp",
+      "order": 5,
+      "enabled": true,
+      "tintIcon": false,
+      "stickers": [
+        "/stickers/christmas/xmas_1.webp",
+        "/stickers/christmas/xmas_2.webp",
+        "/stickers/christmas/xmas_3.webp",
+        "/stickers/christmas/xmas_4.webp",
+        "/stickers/christmas/xmas_5.webp",
+        "/stickers/christmas/xmas_6.webp",
+        "/stickers/christmas/xmas_7.webp",
+        "/stickers/christmas/xmas_8.webp"
+      ]
+    }
+  ]
+}

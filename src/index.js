@@ -123,6 +123,30 @@ async function loadCategoryAssetCards(requestUrl, env, categoryName) {
   }
 }
 
+async function handleStickersCatalog(request, env, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
+  }
+
+  const assetUrl = new URL("/catalog/stickers.json", url.origin);
+  const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
+  if (!res.ok) {
+    return jsonResponse({ ok: true, version: 1, updatedAt: null, categories: [] });
+  }
+  try {
+    const parsed = await res.json();
+    const categories = Array.isArray(parsed?.categories) ? parsed.categories : [];
+    return jsonResponse({
+      ok: true,
+      version: typeof parsed?.version === "number" ? parsed.version : 1,
+      updatedAt: parsed?.updatedAt ?? null,
+      categories
+    });
+  } catch {
+    return jsonResponse({ ok: true, version: 1, updatedAt: null, categories: [] });
+  }
+}
+
 async function handleCategoryCatalog(request, env, url) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
@@ -341,6 +365,10 @@ export default {
           auth.status
         );
       }
+    }
+
+    if (pathname === "/catalog/stickers.json") {
+      return handleStickersCatalog(request, env, url);
     }
 
     if (isCatalogPath) {
