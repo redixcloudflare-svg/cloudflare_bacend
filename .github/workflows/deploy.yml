@@ -37,6 +37,13 @@ jobs:
               if (!file.endsWith(".json")) continue;
               const raw = fs.readFileSync(path.join(dir, file), "utf8");
               const parsed = JSON.parse(raw);
+              if (file === "stickers.json") {
+                if (!Array.isArray(parsed.categories)) {
+                  throw new Error(file + " is missing a categories[] array");
+                }
+                console.log("OK:", file, "(" + parsed.categories.length + " categories)");
+                continue;
+              }
               if (!Array.isArray(parsed.cards)) {
                 throw new Error(file + " is missing a cards[] array");
               }

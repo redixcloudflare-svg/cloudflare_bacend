@@ -44,7 +44,7 @@
       "iconUrl": "/stickers/icons/christmas.webp",
       "order": 5,
       "enabled": true,
-      "tintIcon": false,
+      "tintIcon": true,
       "stickers": [
         "/stickers/christmas/xmas_1.webp",
         "/stickers/christmas/xmas_2.webp",
