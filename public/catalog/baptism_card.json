@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T05:10:00Z",
+  "category": "baptism_card",
+  "cards": [
+    {
+      "id": "baptism_card_1",
+      "title": "Baptism Floral Wreath",
+      "category": "baptism_card",
+      "subCategory": "Floral",
+      "tags": ["baptism", "christening", "floral", "wreath", "baby", "photo"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_1_preview.webp",
+      "backPath": "/cards/baptism_card_1_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#38633B",
+      "presetId": "baptism_floral_wreath",
+      "textFields": [
+        { "key": "header", "text": "Join For The", "xRatio": 0.5, "yRatio": 0.70, "fontSizeSp": 16, "fontName": "Handlee Regular.ttf", "color": "#222222" },
+        { "key": "title", "text": "Baptism Of\nThatcher Sterling", "xRatio": 0.5, "yRatio": 0.81, "fontSizeSp": 30, "fontName": "Handlee Regular.ttf", "color": "#38633B" },
+        { "key": "date", "text": "SUNDAY, SEPTEMBER 23 AT 12:00", "xRatio": 0.5, "yRatio": 0.925, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#222222" },
+        { "key": "footer", "text": "RECEPTION TO FOLLOW", "xRatio": 0.5, "yRatio": 0.965, "fontSizeSp": 12, "fontName": "Handlee Regular.ttf", "color": "#222222" }
+      ]
+    }
+  ]
+}

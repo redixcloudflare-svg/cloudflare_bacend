@@ -1,0 +1,75 @@
+{
+  "version": 7,
+  "updatedAt": "2026-12-15T12:55:00Z",
+  "category": "wedding_card",
+  "cards": [
+    {
+      "id": "cloud_wedding_card_1",
+      "title": "Save The Date Floral",
+      "category": "wedding_card",
+      "subCategory": "Save The Date",
+      "tags": ["wedding", "save the date", "floral", "minimal"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/wedding_card_1_preview.webp",
+      "backPath": "/cards/wedding_card_1_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#3B3B3B",
+      "presetId": "wedding_save_the_date_floral",
+      "textFields": [
+        { "key": "title", "text": "Save\nThe\nDate", "xRatio": 0.28, "yRatio": 0.31, "fontSizeSp": 36, "fontName": "Great Vibes Regular.ttf", "color": "#3B3B3B" },
+        { "key": "couple", "text": "RHEA & PARKER", "xRatio": 0.52, "yRatio": 0.635, "fontSizeSp": 24, "fontName": "BioRhyme Bold.ttf", "color": "#3B3B3B" },
+        { "key": "subtitle", "text": "Are getting married", "xRatio": 0.66, "yRatio": 0.70, "fontSizeSp": 13, "fontName": "Oooh Baby Regular.ttf", "color": "#3B3B3B" },
+        { "key": "date", "text": "SATURDAY, JUNE 20, 2026", "xRatio": 0.66, "yRatio": 0.75, "fontSizeSp": 13, "fontName": "Montserrat Medium.ttf", "color": "#3B3B3B" },
+        { "key": "venue", "text": "SAN ANTONIO, TEXAS", "xRatio": 0.66, "yRatio": 0.795, "fontSizeSp": 13, "fontName": "Montserrat Medium.ttf", "color": "#3B3B3B" },
+        { "key": "footer", "text": "formal invite to follow", "xRatio": 0.68, "yRatio": 0.855, "fontSizeSp": 16, "fontName": "Allura Regular.ttf", "color": "#3B3B3B" }
+      ]
+    },
+    {
+      "id": "cloud_wedding_card_2",
+      "title": "Floral Garden Wedding Wish",
+      "category": "wedding_card",
+      "subCategory": "Floral",
+      "tags": ["wedding", "floral", "green", "congratulation"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/wedding_card_2_preview.webp",
+      "backPath": "/cards/wedding_card_2_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#739A9A",
+      "presetId": "wedding_floral_garden_border",
+      "textFields": [
+        { "key": "header_top", "text": "THANK YOU", "xRatio": 0.5, "yRatio": 0.145, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#8FA45E" },
+        { "key": "header_mid", "text": "FOR BEING HERE TODAY AND", "xRatio": 0.5, "yRatio": 0.185, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#779E9E" },
+        { "key": "header_sub", "text": "BEING PART OF OUR STORY", "xRatio": 0.5, "yRatio": 0.22, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#8FA45E" },
+        { "key": "couple", "text": "Mariah\n&\nAnthony", "xRatio": 0.5, "yRatio": 0.44, "fontSizeSp": 34, "fontName": "Lucida Calligraphy Italic.ttf", "color": "#739A9A" },
+        { "key": "subtitle", "text": "Congratulation", "xRatio": 0.5, "yRatio": 0.645, "fontSizeSp": 28, "fontName": "Lucida Calligraphy Italic.ttf", "color": "#8FA45E" },
+        { "key": "footer", "text": "Wishing You Both\nA Wonderful\nMarried Life", "xRatio": 0.5, "yRatio": 0.815, "fontSizeSp": 14, "fontName": "BioRhyme Regular.ttf", "color": "#739A9A" }
+      ]
+    },
+    {
+      "id": "cloud_wedding_card_3",
+      "title": "Rose Wreath Wedding",
+      "category": "wedding_card",
+      "subCategory": "Floral",
+      "tags": ["wedding", "rose", "wreath", "gold", "elegant"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/wedding_card_3_preview.webp",
+      "backPath": "/cards/wedding_card_3_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#767068",
+      "presetId": "wedding_rose_oval_wreath",
+      "textFields": [
+        { "key": "header", "text": "Please Join For\nThe Wedding Of", "xRatio": 0.47, "yRatio": 0.255, "fontSizeSp": 15, "fontName": "Montserrat Bold.ttf", "color": "#767068" },
+        { "key": "couple", "text": "Anna William\n&\nLiam Anderson", "xRatio": 0.5, "yRatio": 0.465, "fontSizeSp": 30, "fontName": "Dancing Script Regular.ttf", "color": "#767068" },
+        { "key": "date", "text": "Aug 16, 2027", "xRatio": 0.5, "yRatio": 0.645, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#767068" },
+        { "key": "venue", "text": "At half past four in the afternoon\nHotel Brand Village", "xRatio": 0.5, "yRatio": 0.72, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#767068" },
+        { "key": "footer", "text": "Reception To Follow", "xRatio": 0.5, "yRatio": 0.785, "fontSizeSp": 13, "fontName": "Handlee Regular.ttf", "color": "#767068" }
+      ]
+    }
+  ]
+}

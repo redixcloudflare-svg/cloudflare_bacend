@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "updatedAt": "2026-12-18T05:10:00Z",
+  "category": "trending",
+  "cards": [
+    {
+      "id": "new_year_card_1",
+      "title": "New Year Eve Party",
+      "category": "new_year_card",
+      "subCategory": "Party",
+      "tags": ["new year", "eve", "party", "pink", "trending"],
+      "isTrending": true,
+      "isPremium": false,
+      "previewPath": "/cards/new_year_card_1_preview.webp",
+      "backPath": "/cards/new_year_card_1_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#DC4E92",
+      "presetId": "new_year_eve_ribbon_tree",
+      "textFields": [
+        { "key": "title_top", "text": "NEW YEAR", "xRatio": 0.5, "yRatio": 0.35, "fontSizeSp": 30, "fontName": "Montserrat Bold.ttf", "color": "#D9923B" },
+        { "key": "title_sub", "text": "Eve party", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 28, "fontName": "Allura Regular.ttf", "color": "#E09C7F" },
+        { "key": "year", "text": "2027", "xRatio": 0.5, "yRatio": 0.58, "fontSizeSp": 54, "fontName": "Montserrat Bold.ttf", "color": "#DC4E92" },
+        { "key": "date", "text": "december 31", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 18, "fontName": "Montserrat Regular.ttf", "color": "#D4A392" },
+        { "key": "tagline", "text": "live music — Dinner — Celebration", "xRatio": 0.5, "yRatio": 0.727, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+        { "key": "venue", "text": "YOUR RESTAURANT,\n135 Green Street, Atlanta", "xRatio": 0.5, "yRatio": 0.895, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" },
+        { "key": "footer", "text": "yourwebsite.com", "xRatio": 0.5, "yRatio": 0.96, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" }
+      ]
+    },
+    {
+      "id": "christmas_card_2",
+      "title": "New Year Celebration",
+      "category": "new_year_card",
+      "subCategory": "Party",
+      "tags": ["new year", "fireworks", "party", "countdown", "trending"],
+      "isTrending": true,
+      "isPremium": false,
+      "previewPath": "/cards/christmas_card_2_preview.webp",
+      "backPath": "/cards/christmas_card_2_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#FFFFFF",
+      "presetId": "new_year_fireworks_center",
+      "textFields": [
+        { "key": "header", "text": "Let's welcome", "xRatio": 0.5, "yRatio": 0.52, "fontSizeSp": 16, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+        { "key": "title", "text": "the New Year together", "xRatio": 0.5, "yRatio": 0.57, "fontSizeSp": 30, "fontName": "Alegreya Regular.ttf", "color": "#FFFFFF" },
+        { "key": "date", "text": "Thursday, December 31, 2026\nat 8:00 pm", "xRatio": 0.5, "yRatio": 0.71, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+        { "key": "venue", "text": "The Grand Celebration Hall\n125 Park Avenue", "xRatio": 0.5, "yRatio": 0.79, "fontSizeSp": 15, "fontName": "Alegreya Bold.ttf", "color": "#FFFFFF" },
+        { "key": "footer", "text": "Dinner and countdown to follow", "xRatio": 0.5, "yRatio": 0.85, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+      ]
+    }
+  ]
+}

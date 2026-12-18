@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "updatedAt": "2026-12-18T05:10:00Z",
+  "category": "christmas_card",
+  "cards": [
+    {
+      "id": "christmas_card_1",
+      "title": "Christmas Celebration",
+      "category": "christmas_card",
+      "subCategory": "Classic",
+      "tags": ["christmas", "holiday", "red", "celebration"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/christmas_card_1_preview.webp",
+      "backPath": "/cards/christmas_card_1_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#FFFFFF",
+      "presetId": "christmas_ornament_center",
+      "textFields": [
+        { "key": "header", "text": "You're invited to a", "xRatio": 0.5, "yRatio": 0.52, "fontSizeSp": 16, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+        { "key": "title", "text": "Christmas Celebration", "xRatio": 0.5, "yRatio": 0.59, "fontSizeSp": 34, "fontName": "Allura Regular.ttf", "color": "#FFFFFF" },
+        { "key": "date", "text": "Saturday, December 19, 2026\nat 5:00 pm", "xRatio": 0.5, "yRatio": 0.68, "fontSizeSp": 15, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+        { "key": "venue", "text": "The Evergreen Event Hall\n125 Maple Avenue", "xRatio": 0.5, "yRatio": 0.77, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+        { "key": "footer", "text": "Dinner and holiday cheer to follow", "xRatio": 0.5, "yRatio": 0.85, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+      ]
+    },
+    {
+      "id": "christmas_card_3",
+      "title": "Holiday Holly Celebration",
+      "category": "christmas_card",
+      "subCategory": "Holiday",
+      "tags": ["christmas", "holly", "gold", "holiday"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/christmas_card_3_preview.webp",
+      "backPath": "/cards/christmas_card_3_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#5A341A",
+      "presetId": "holiday_holly_frame",
+      "textFields": [
+        { "key": "header", "text": "With love and joy\nplease join us for the", "xRatio": 0.5, "yRatio": 0.36, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#5A341A" },
+        { "key": "title", "text": "Christmas Gathering\nWith Family", "xRatio": 0.5, "yRatio": 0.49, "fontSizeSp": 30, "fontName": "Alegreya Regular.ttf", "color": "#5A341A" },
+        { "key": "date", "text": "Friday, December 25, 2026\nat 6:30 pm", "xRatio": 0.5, "yRatio": 0.64, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#5A341A" },
+        { "key": "venue", "text": "St. Andrew's Hall\n456 Oak Avenue", "xRatio": 0.5, "yRatio": 0.75, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#5A341A" }
+      ]
+    },
+    {
+      "id": "christmas_card_4",
+      "title": "Happy Christmas",
+      "category": "christmas_card",
+      "subCategory": "Classic",
+      "tags": ["christmas", "holiday", "ornaments", "teal"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/christmas_card_4_preview.webp",
+      "backPath": "/cards/christmas_card_4_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#FFFFFF",
+      "presetId": "happy_christmas_ornaments",
+      "textFields": [
+        { "key": "header", "text": "You're invited to a", "xRatio": 0.5, "yRatio": 0.31, "fontSizeSp": 18, "fontName": "Handlee Regular.ttf", "color": "#F5F7FA" },
+        { "key": "title_top", "text": "Happy", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 40, "fontName": "Lobster Two Regular.ttf", "color": "#FFFFFF" },
+        { "key": "title_bottom", "text": "Christmas", "xRatio": 0.5, "yRatio": 0.54, "fontSizeSp": 38, "fontName": "Lobster Two Regular.ttf", "color": "#E7BD2E" },
+        { "key": "date", "text": "December 23, 09:00 pm", "xRatio": 0.5, "yRatio": 0.66, "fontSizeSp": 19, "fontName": "Handlee Regular.ttf", "color": "#FFFFFF" },
+        { "key": "host", "text": "Welcome By Lucas & Morgan Parks", "xRatio": 0.5, "yRatio": 0.74, "fontSizeSp": 15, "fontName": "Montserrat Bold.ttf", "color": "#E7BD2E" },
+        { "key": "venue", "text": "House number 893 FV, Mexico", "xRatio": 0.5, "yRatio": 0.81, "fontSizeSp": 13, "fontName": "BioRhyme Regular.ttf", "color": "#FFFFFF" }
+      ]
+    },
+    {
+      "id": "christmas_card_5",
+      "title": "Christmas Party",
+      "category": "christmas_card",
+      "subCategory": "Party",
+      "tags": ["christmas", "party", "ornaments", "holiday", "cream"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/christmas_card_5_preview.webp",
+      "backPath": "/cards/christmas_card_5_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#B94322",
+      "presetId": "christmas_party_ornaments",
+      "textFields": [
+        { "key": "header", "text": "Eat, drink and be jolly", "xRatio": 0.5, "yRatio": 0.555, "fontSizeSp": 17, "fontName": "Alegreya Regular.ttf", "color": "#697754" },
+        { "key": "title", "text": "Christmas Party", "xRatio": 0.5, "yRatio": 0.615, "fontSizeSp": 32, "fontName": "Lobster Two Regular.ttf", "color": "#B94322" },
+        { "key": "description", "text": "Join us for festive treats,\nmusic, and holiday cheer.", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 12, "fontName": "Alegreya Regular.ttf", "color": "#57554C" },
+        { "key": "date", "text": "December 25th | 10:00 pm", "xRatio": 0.5, "yRatio": 0.755, "fontSizeSp": 18, "fontName": "Lobster Two Regular.ttf", "color": "#B94322" },
+        { "key": "venue", "text": "2412 Jolly street, NYC", "xRatio": 0.5, "yRatio": 0.79, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#57554C" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "invitation-card-maker-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Workers Static Assets + D1 backend for Invitation Card Maker (Cloud Cards & Daily AI Credits)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply invitation_cards_db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply invitation_cards_db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,52 @@
+name: Deploy Cloudflare Worker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Validate & Deploy to Cloudflare Workers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate catalog JSON files
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = "public/catalog";
+            for (const file of fs.readdirSync(dir)) {
+              if (!file.endsWith(".json")) continue;
+              const raw = fs.readFileSync(path.join(dir, file), "utf8");
+              const parsed = JSON.parse(raw);
+              if (!Array.isArray(parsed.cards)) {
+                throw new Error(file + " is missing a cards[] array");
+              }
+              console.log("OK:", file, "(" + parsed.cards.length + " cards)");
+            }
+          '
+
+      - name: Deploy Worker & Static Assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
