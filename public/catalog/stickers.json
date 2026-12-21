@@ -41,6 +41,22 @@
     {
       "key": "christmas_stickers",
       "title": "Christmas",
+      "titleI18n": {
+        "ar": "عيد الميلاد",
+        "ur": "کرسمس",
+        "es": "Navidad",
+        "fr": "Noël",
+        "de": "Weihnachten",
+        "pt": "Natal",
+        "it": "Natale",
+        "tr": "Noel",
+        "hi": "क्रिसमस",
+        "in": "Natal",
+        "ru": "Рождество",
+        "ja": "クリスマス",
+        "ko": "크리스마스",
+        "zh": "圣诞节"
+      },
       "iconUrl": "/stickers/icons/christmas.webp",
       "order": 5,
       "enabled": true,

@@ -346,6 +346,123 @@ async function handleConsumeCredit(request, env) {
   });
 }
 
+function generateCardId(length = 10) {
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  const random = new Uint8Array(length);
+  crypto.getRandomValues(random);
+  let out = "";
+  for (let i = 0; i < length; i++) {
+    out += alphabet[random[i] % alphabet.length];
+  }
+  return out;
+}
+
+async function uploadToSupabaseStorage(supabaseUrl, bucket, serviceKey, objectPath, body, contentType) {
+  const targetUrl = `${supabaseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/${objectPath}`;
+  const headers = {
+    apikey: serviceKey,
+    "content-type": contentType,
+    "x-upsert": "true",
+    "cache-control": "public, max-age=31536000"
+  };
+  if (!serviceKey.startsWith("sb_secret_")) {
+    headers.authorization = `Bearer ${serviceKey}`;
+  }
+  const res = await fetch(targetUrl, {
+    method: "POST",
+    headers,
+    body
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`supabase_upload_${res.status}: ${detail}`);
+  }
+}
+
+async function handleEcardUpload(request, env) {
+  const supabaseUrl = (env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const bucket = (env.SUPABASE_BUCKET || "ecard-invites").trim();
+  const serviceKey = (env.SUPABASE_SERVICE_KEY || "").trim();
+
+  if (!supabaseUrl || !bucket || !serviceKey) {
+    return jsonResponse({ ok: false, error: "ecard_storage_not_configured" }, 503);
+  }
+
+  let formData;
+  try {
+    formData = await request.formData();
+  } catch {
+    return jsonResponse({ ok: false, error: "invalid_multipart_body" }, 400);
+  }
+
+  const maxBytes = 2 * 1024 * 1024;
+  const pageEntries = [
+    { field: "front", filename: "front.webp", jsonKey: "frontUrl", required: true },
+    { field: "insideLeft", filename: "inside_left.webp", jsonKey: "insideLeftUrl", required: false },
+    { field: "insideRight", filename: "inside_right.webp", jsonKey: "insideRightUrl", required: false },
+    { field: "back", filename: "back.webp", jsonKey: "backUrl", required: false }
+  ];
+
+  const cardId = generateCardId(10);
+  const publicBase = `${supabaseUrl}/storage/v1/object/public/${encodeURIComponent(bucket)}/invites/${cardId}`;
+  const cardPayload = {
+    id: cardId,
+    title: String(formData.get("title") || "Invitation Maker eCard").trim().slice(0, 100),
+    subtitle: String(formData.get("subtitle") || "Online Foldable Card").trim().slice(0, 120),
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    for (const item of pageEntries) {
+      const part = formData.get(item.field);
+      if (!part || typeof part.arrayBuffer !== "function") {
+        if (item.required) {
+          return jsonResponse({ ok: false, error: `missing_${item.field}` }, 400);
+        }
+        continue;
+      }
+      const bytes = await part.arrayBuffer();
+      if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
+        return jsonResponse({ ok: false, error: `invalid_size_${item.field}` }, 400);
+      }
+      const mime = (part.type || "image/webp").startsWith("image/") ? part.type : "image/webp";
+      await uploadToSupabaseStorage(
+        supabaseUrl,
+        bucket,
+        serviceKey,
+        `invites/${cardId}/${item.filename}`,
+        bytes,
+        mime
+      );
+      cardPayload[item.jsonKey] = `${publicBase}/${item.filename}`;
+    }
+
+    await uploadToSupabaseStorage(
+      supabaseUrl,
+      bucket,
+      serviceKey,
+      `invites/${cardId}/card.json`,
+      JSON.stringify(cardPayload),
+      "application/json; charset=utf-8"
+    );
+  } catch (err) {
+    return jsonResponse({ ok: false, error: "storage_upload_failed", detail: String(err?.message || err) }, 502);
+  }
+
+  const viewerBase = (env.ECARD_VIEWER_BASE_URL || "").trim();
+  const viewerUrl = viewerBase
+    ? `${viewerBase}${viewerBase.includes("?") ? "&" : "?"}id=${cardId}`
+    : null;
+
+  return jsonResponse({
+    ok: true,
+    id: cardId,
+    viewerUrl,
+    cardJsonUrl: `${publicBase}/card.json`,
+    card: cardPayload
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -388,6 +505,10 @@ export default {
 
     if (request.method === "GET" && pathname === "/api/ai-credit/status") {
       return handleCreditStatus(request, env);
+    }
+
+    if (request.method === "POST" && pathname === "/api/ecard/upload") {
+      return handleEcardUpload(request, env);
     }
 
     if (request.method === "POST" && pathname === "/api/ai-credit/consume") {
