@@ -129,6 +129,42 @@
         "/stickers/animals/animal_9.webp",
         "/stickers/animals/animal_10.webp"
       ]
+    },
+    {
+      "key": "emoji_stickers",
+      "title": "Emojis",
+      "titleI18n": {
+        "ar": "الحيوانات",
+        "ur": "جانور",
+        "es": "Animales",
+        "fr": "Animaux",
+        "de": "Tiere",
+        "pt": "Animais",
+        "it": "Animali",
+        "tr": "Hayvanlar",
+        "hi": "जानवर",
+        "in": "Hewan",
+        "ru": "Животные",
+        "ja": "動物",
+        "ko": "동물",
+        "zh": "动物"
+      },
+      "iconUrl": "/stickers/icons/emojis.webp",
+      "order": 6,
+      "enabled": true,
+      "tintIcon": true,
+      "stickers": [
+        "/stickers/emojis/emoji_1.webp",
+        "/stickers/emojis/emoji_2.webp",
+        "/stickers/emojis/emoji_3.webp",
+        "/stickers/emojis/emoji_4.webp",
+        "/stickers/emojis/emoji_5.webp",
+        "/stickers/emojis/emoji_6.webp",
+        "/stickers/emojis/emoji_7.webp",
+        "/stickers/emojis/emoji_8.webp",
+        "/stickers/emojis/emoji_9.webp",
+        "/stickers/emojis/emoji_10.webp"
+      ]
     }
   ]
 }
