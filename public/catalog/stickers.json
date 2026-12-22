@@ -118,16 +118,16 @@
       "enabled": true,
       "tintIcon": true,
       "stickers": [
-        "/stickers/animals/animals_1.webp",
-        "/stickers/animals/animals_2.webp",
-        "/stickers/animals/animals_3.webp",
-        "/stickers/animals/animals_4.webp",
-        "/stickers/animals/animals_5.webp",
-        "/stickers/animals/animals_6.webp",
-        "/stickers/animals/animals_7.webp",
-        "/stickers/animals/animals_8.webp",
-        "/stickers/animals/animals_9.webp",
-        "/stickers/animals/animals_10.webp"
+        "/stickers/animals/animal_1.webp",
+        "/stickers/animals/animal_2.webp",
+        "/stickers/animals/animal_3.webp",
+        "/stickers/animals/animal_4.webp",
+        "/stickers/animals/animal_5.webp",
+        "/stickers/animals/animal_6.webp",
+        "/stickers/animals/animal_7.webp",
+        "/stickers/animals/animal_8.webp",
+        "/stickers/animals/animal_9.webp",
+        "/stickers/animals/animal_10.webp"
       ]
     }
   ]
