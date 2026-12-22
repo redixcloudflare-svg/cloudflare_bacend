@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updatedAt": "2026-12-18T05:10:00Z",
+  "version": 9,
+  "updatedAt": "2026-12-22T07:05:00Z",
   "category": "trending",
   "cards": [
     {
@@ -47,6 +47,28 @@
         { "key": "date", "text": "Thursday, December 31, 2026\nat 8:00 pm", "xRatio": 0.5, "yRatio": 0.71, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
         { "key": "venue", "text": "The Grand Celebration Hall\n125 Park Avenue", "xRatio": 0.5, "yRatio": 0.79, "fontSizeSp": 15, "fontName": "Alegreya Bold.ttf", "color": "#FFFFFF" },
         { "key": "footer", "text": "Dinner and countdown to follow", "xRatio": 0.5, "yRatio": 0.85, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+      ]
+    },
+    {
+      "id": "trending_card_1",
+      "title": "Kwanzaa Celebration",
+      "category": "trending",
+      "subCategory": "Holiday",
+      "tags": ["kwanzaa", "holiday", "candles", "celebration", "trending"],
+      "isTrending": true,
+      "isPremium": false,
+      "previewPath": "/cards/trending_card_1_preview.webp",
+      "backPath": "/cards/trending_card_1_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#F43B39",
+      "presetId": "trending_kwanzaa_kinara",
+      "textFields": [
+        { "key": "header", "text": "Join us to celebrate", "xRatio": 0.5, "yRatio": 0.194, "fontSizeSp": 15, "fontName": "Montserrat Medium.ttf", "color": "#F43B39" },
+        { "key": "title", "text": "Kwanzaa", "xRatio": 0.5, "yRatio": 0.247, "fontSizeSp": 34, "fontName": "Alegreya Bold.ttf", "color": "#000000" },
+        { "key": "date", "text": "Saturday, December 26, 2026\nat 4:00 pm", "xRatio": 0.5, "yRatio": 0.320, "fontSizeSp": 15, "fontName": "Montserrat Medium.ttf", "color": "#F43B3A" },
+        { "key": "venue", "text": "Unity Community Center\n125 Martin Luther King Jr. Drive", "xRatio": 0.5, "yRatio": 0.390, "fontSizeSp": 15, "fontName": "Handlee Regular.ttf", "color": "#030000" },
+        { "key": "footer", "text": "Food, culture, and\nfellowship to follow", "xRatio": 0.5, "yRatio": 0.461, "fontSizeSp": 14, "fontName": "Montserrat Medium.ttf", "color": "#F43B3A" }
       ]
     }
   ]

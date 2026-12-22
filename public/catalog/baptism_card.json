@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-18T05:10:00Z",
+  "version": 2,
+  "updatedAt": "2026-12-22T07:05:00Z",
   "category": "baptism_card",
   "cards": [
     {
@@ -31,6 +31,208 @@
         { "key": "title", "text": "Baptism Of\nThatcher Sterling", "xRatio": 0.5, "yRatio": 0.81, "fontSizeSp": 30, "fontName": "Handlee Regular.ttf", "color": "#38633B" },
         { "key": "date", "text": "SUNDAY, SEPTEMBER 23 AT 12:00", "xRatio": 0.5, "yRatio": 0.925, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#222222" },
         { "key": "footer", "text": "RECEPTION TO FOLLOW", "xRatio": 0.5, "yRatio": 0.965, "fontSizeSp": 12, "fontName": "Handlee Regular.ttf", "color": "#222222" }
+      ]
+    },
+    {
+      "id": "baptism_card_2",
+      "title": "Arthur Pendelton Baptism",
+      "category": "baptism_card",
+      "subCategory": "Floral",
+      "tags": ["baptism", "christening", "cross", "floral", "mint"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_2_preview.webp",
+      "backPath": "/cards/baptism_card_2_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#343065",
+      "presetId": "baptism_cross_mint_floral",
+      "textFields": [
+        { "key": "header", "text": "Kindly join us for\nTHE BAPTISM OF", "xRatio": 0.5, "yRatio": 0.378, "fontSizeSp": 15, "fontName": "Handlee Regular.ttf", "color": "#342F5E" },
+        { "key": "title", "text": "Arthur Pendelton", "xRatio": 0.5, "yRatio": 0.472, "fontSizeSp": 32, "fontName": "Handlee Regular.ttf", "color": "#343065" },
+        { "key": "day", "text": "SUNDAY", "xRatio": 0.5, "yRatio": 0.563, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#529481" },
+        { "key": "details", "text": "July 17 at 03 : 00 pm\nSelkirk Community Church\n2324 Richland Street Lech Canada", "xRatio": 0.5, "yRatio": 0.642, "fontSizeSp": 14, "fontName": "Roboto Regular.ttf", "color": "#539381" },
+        { "key": "footer", "text": "By June First", "xRatio": 0.5, "yRatio": 0.737, "fontSizeSp": 14, "fontName": "Roboto Medium.ttf", "color": "#539382" }
+      ]
+    },
+    {
+      "id": "baptism_card_3",
+      "title": "Peony Floral Communion",
+      "category": "baptism_card",
+      "subCategory": "Floral",
+      "tags": ["baptism", "communion", "peony", "floral", "blue", "diamond"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_3_preview.webp",
+      "backPath": "/cards/baptism_card_3_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#2B1835",
+      "presetId": "baptism_peony_diamond",
+      "textFields": [
+        { "key": "header", "text": "Join For The", "xRatio": 0.5, "yRatio": 0.320, "fontSizeSp": 15, "fontName": "Allura Regular.ttf", "color": "#839A71" },
+        { "key": "subtitle", "text": "First Communion", "xRatio": 0.5, "yRatio": 0.382, "fontSizeSp": 24, "fontName": "Handlee Regular.ttf", "color": "#2B1835" },
+        { "key": "title", "text": "Taylor\nAlexandra Jasmin", "xRatio": 0.5, "yRatio": 0.460, "fontSizeSp": 24, "fontName": "Montserrat Regular.ttf", "color": "#2B1933" },
+        { "key": "date", "text": "Saturday, March Third\nat 11:00 o'clock", "xRatio": 0.5, "yRatio": 0.551, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#271930" },
+        { "key": "venue", "text": "St. Mary's Church\n125 Maple Street", "xRatio": 0.5, "yRatio": 0.611, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#271A2E" },
+        { "key": "footer", "text": "RECEPTION TO FOLLOW", "xRatio": 0.5, "yRatio": 0.668, "fontSizeSp": 11, "fontName": "Allura Regular.ttf", "color": "#8A997A" }
+      ]
+    },
+    {
+      "id": "baptism_card_4",
+      "title": "Daffodil Gold Frame",
+      "category": "baptism_card",
+      "subCategory": "Floral",
+      "tags": ["baptism", "communion", "daffodil", "yellow", "gold", "floral"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_4_preview.webp",
+      "backPath": "/cards/baptism_card_4_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#9E8220",
+      "presetId": "baptism_daffodil_gold",
+      "textFields": [
+        { "key": "header", "text": "Please join us for\na blessed celebration as", "xRatio": 0.5, "yRatio": 0.222, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#9C8222" },
+        { "key": "title", "text": "Sophia Marie", "xRatio": 0.5, "yRatio": 0.314, "fontSizeSp": 34, "fontName": "Yellowtail Regular.ttf", "color": "#9E8220" },
+        { "key": "subtitle", "text": "First Communion", "xRatio": 0.5, "yRatio": 0.389, "fontSizeSp": 21, "fontName": "Montserrat Bold.ttf", "color": "#9C821F" },
+        { "key": "date", "text": "Sunday, December 6, 2026\nat 10:00 am", "xRatio": 0.5, "yRatio": 0.454, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#968025" },
+        { "key": "venue", "text": "St. Mary's Catholic Church\n2300 West Jackson Boulevard", "xRatio": 0.5, "yRatio": 0.529, "fontSizeSp": 13, "fontName": "Montserrat Bold.ttf", "color": "#9B8120" },
+        { "key": "footer", "text": "Celebration to follow", "xRatio": 0.5, "yRatio": 0.586, "fontSizeSp": 14, "fontName": "Yellowtail Regular.ttf", "color": "#967F23" }
+      ]
+    },
+    {
+      "id": "baptism_card_5",
+      "title": "Teal Feathers Cross",
+      "category": "baptism_card",
+      "subCategory": "Classic",
+      "tags": ["baptism", "christening", "teal", "feathers", "cross", "baby boy"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_5_preview.webp",
+      "backPath": "/cards/baptism_card_5_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#014056",
+      "presetId": "baptism_teal_feathers",
+      "textFields": [
+        { "key": "header", "text": "A special day of faith and blessings", "xRatio": 0.5, "yRatio": 0.383, "fontSizeSp": 16, "fontName": "Handlee Regular.ttf", "color": "#023B4B" },
+        { "key": "subtitle", "text": "Celebrating", "xRatio": 0.5, "yRatio": 0.440, "fontSizeSp": 24, "fontName": "Roboto Bold.ttf", "color": "#013F53" },
+        { "key": "title", "text": "Liam Alexander", "xRatio": 0.5, "yRatio": 0.505, "fontSizeSp": 28, "fontName": "Roboto Bold.ttf", "color": "#014056" },
+        { "key": "date", "text": "Saturday, November 21, 2026\nat 12:30 pm", "xRatio": 0.5, "yRatio": 0.579, "fontSizeSp": 15, "fontName": "Handlee Regular.ttf", "color": "#033B4B" },
+        { "key": "venue", "text": "Holy Family Catholic Church 1015\nSouth Washington Avenue Chicago", "xRatio": 0.5, "yRatio": 0.656, "fontSizeSp": 13, "fontName": "Roboto Regular.ttf", "color": "#023C4D" },
+        { "key": "footer", "text": "Our little adventure begins.", "xRatio": 0.5, "yRatio": 0.709, "fontSizeSp": 14, "fontName": "Handlee Regular.ttf", "color": "#053B49" }
+      ]
+    },
+    {
+      "id": "baptism_card_6",
+      "title": "Church Floral Hexagon",
+      "category": "baptism_card",
+      "subCategory": "Classic",
+      "tags": ["baptism", "church", "hexagon", "floral", "classic"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_6_preview.webp",
+      "backPath": "/cards/baptism_card_6_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#332C56",
+      "presetId": "baptism_church_hexagon",
+      "textFields": [
+        { "key": "header", "text": "With joyful hearts\nwe invite you to celebrate", "xRatio": 0.685, "yRatio": 0.489, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#65716E" },
+        { "key": "title", "text": "the Baptism of\nJames Bennett", "xRatio": 0.685, "yRatio": 0.585, "fontSizeSp": 20, "fontName": "Alegreya Bold.ttf", "color": "#332C56" },
+        { "key": "date", "text": "Sunday, November 8, 2026\nat 11:00 am", "xRatio": 0.685, "yRatio": 0.695, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#64716E" },
+        { "key": "venue", "text": "St. Mary's Church\n123 Oak Street", "xRatio": 0.685, "yRatio": 0.765, "fontSizeSp": 13, "fontName": "Alegreya Bold.ttf", "color": "#64716D" },
+        { "key": "footer", "text": "Reception to follow", "xRatio": 0.685, "yRatio": 0.808, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#66706D" }
+      ]
+    },
+    {
+      "id": "baptism_card_7",
+      "title": "Blue Cross & Baby",
+      "category": "baptism_card",
+      "subCategory": "Baby Boy",
+      "tags": ["baptism", "baby boy", "blue", "cross", "feathers"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_7_preview.webp",
+      "backPath": "/cards/baptism_card_7_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#1D2449",
+      "presetId": "baptism_blue_baby_boy",
+      "textFields": [
+        { "key": "header", "text": "A Special Day of Faith\nPlease Join Us for", "xRatio": 0.5, "yRatio": 0.278, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#1D2347" },
+        { "key": "title", "text": "Lucas James", "xRatio": 0.5, "yRatio": 0.374, "fontSizeSp": 32, "fontName": "Great Vibes Regular.ttf", "color": "#1D2449" },
+        { "key": "date", "text": "Sunday, May 2, 2027\nat 12:30 pm", "xRatio": 0.5, "yRatio": 0.467, "fontSizeSp": 16, "fontName": "Montserrat Regular.ttf", "color": "#1C2448" },
+        { "key": "venue", "text": "Holy Family Parish", "xRatio": 0.5, "yRatio": 0.530, "fontSizeSp": 14, "fontName": "Montserrat Medium.ttf", "color": "#1D2448" },
+        { "key": "footer", "text": "Luncheon to Follow", "xRatio": 0.5, "yRatio": 0.564, "fontSizeSp": 15, "fontName": "Great Vibes Regular.ttf", "color": "#212241" }
+      ]
+    },
+    {
+      "id": "baptism_card_8",
+      "title": "Green Swirl Communion",
+      "category": "baptism_card",
+      "subCategory": "Classic",
+      "tags": ["baptism", "communion", "green", "swirl", "classic"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_8_preview.webp",
+      "backPath": "/cards/baptism_card_8_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#7EC140",
+      "presetId": "baptism_green_swirl",
+      "textFields": [
+        { "key": "header", "text": "Join us for", "xRatio": 0.5, "yRatio": 0.295, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#7FBF42" },
+        { "key": "title", "text": "Isabella Grace's", "xRatio": 0.5, "yRatio": 0.398, "fontSizeSp": 34, "fontName": "Great Vibes Regular.ttf", "color": "#7EC140" },
+        { "key": "subtitle", "text": "First Communion", "xRatio": 0.5, "yRatio": 0.498, "fontSizeSp": 23, "fontName": "Roboto Bold.ttf", "color": "#7EC241" },
+        { "key": "date", "text": "Sunday, April 18, 2027\nat 11:00 am", "xRatio": 0.5, "yRatio": 0.585, "fontSizeSp": 16, "fontName": "Montserrat Regular.ttf", "color": "#7EC041" },
+        { "key": "venue", "text": "St. Mary's Catholic Church", "xRatio": 0.5, "yRatio": 0.662, "fontSizeSp": 15, "fontName": "Montserrat Bold.ttf", "color": "#7FBE40" },
+        { "key": "footer", "text": "Reception to Follow", "xRatio": 0.5, "yRatio": 0.709, "fontSizeSp": 14, "fontName": "Montserrat Medium.ttf", "color": "#7FBD43" }
+      ]
+    },
+    {
+      "id": "baptism_card_9",
+      "title": "Pink Candles & Bible",
+      "category": "baptism_card",
+      "subCategory": "Baby Girl",
+      "tags": ["baptism", "baby girl", "pink", "candles", "bible"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_9_preview.webp",
+      "backPath": "/cards/baptism_card_9_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#F9B3B4",
+      "presetId": "baptism_pink_candles",
+      "textFields": [
+        { "key": "header", "text": "Join us for", "xRatio": 0.5, "yRatio": 0.135, "fontSizeSp": 16, "fontName": "Montserrat Regular.ttf", "color": "#9DAFD9" },
+        { "key": "title", "text": "Charlotte Grace's\nBaptism", "xRatio": 0.5, "yRatio": 0.255, "fontSizeSp": 32, "fontName": "Lobster Two Regular.ttf", "color": "#F9B3B4" },
+        { "key": "date", "text": "Sunday, November 8, 2026\nat 11:00 am", "xRatio": 0.5, "yRatio": 0.402, "fontSizeSp": 16, "fontName": "Montserrat Regular.ttf", "color": "#9DAED6" },
+        { "key": "venue", "text": "St. Mary's Church", "xRatio": 0.5, "yRatio": 0.471, "fontSizeSp": 14, "fontName": "Montserrat Medium.ttf", "color": "#9DADD6" },
+        { "key": "footer", "text": "Reception to Follow", "xRatio": 0.5, "yRatio": 0.514, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#9DAED6" }
+      ]
+    },
+    {
+      "id": "baptism_card_10",
+      "title": "Teal Leaves Circle",
+      "category": "baptism_card",
+      "subCategory": "Floral",
+      "tags": ["baptism", "teal", "leaves", "watercolor", "floral"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/baptism_card_10_preview.webp",
+      "backPath": "/cards/baptism_card_10_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#008495",
+      "presetId": "baptism_teal_circle",
+      "textFields": [
+        { "key": "header", "text": "With Grateful Hearts\nWe Invite You to", "xRatio": 0.5, "yRatio": 0.338, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#008495" },
+        { "key": "subtitle", "text": "The Baptism of", "xRatio": 0.5, "yRatio": 0.417, "fontSizeSp": 22, "fontName": "Roboto Bold.ttf", "color": "#008395" },
+        { "key": "title", "text": "Hudson", "xRatio": 0.5, "yRatio": 0.495, "fontSizeSp": 36, "fontName": "Lobster Two Regular.ttf", "color": "#008395" },
+        { "key": "date", "text": "Saturday, December 5, 2026\nat 10:00 am", "xRatio": 0.5, "yRatio": 0.598, "fontSizeSp": 15, "fontName": "Handlee Regular.ttf", "color": "#008395" },
+        { "key": "venue", "text": "St. Joseph's Parish", "xRatio": 0.5, "yRatio": 0.681, "fontSizeSp": 16, "fontName": "Handlee Regular.ttf", "color": "#008395" }
       ]
     }
   ]
