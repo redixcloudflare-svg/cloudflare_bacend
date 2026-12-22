@@ -18,13 +18,13 @@
       "defaultTextColor": "#DC4E92",
       "presetId": "new_year_eve_ribbon_tree",
       "textFields": [
-        { "key": "title_top", "text": "NEW YEAR", "xRatio": 0.5, "yRatio": 0.35, "fontSizeSp": 30, "fontName": "Montserrat Bold.ttf", "color": "#D9923B" },
-        { "key": "title_sub", "text": "Eve party", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 28, "fontName": "Allura Regular.ttf", "color": "#E09C7F" },
+        { "key": "title_top", "text": "NEW YEAR", "xRatio": 0.5, "yRatio": 0.35, "fontSizeSp": 37, "fontName": "Montserrat Bold.ttf", "color": "#D9923B" },
+        { "key": "title_sub", "text": "Eve party", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 37, "fontName": "Allura Regular.ttf", "color": "#E09C7F" },
         { "key": "year", "text": "2027", "xRatio": 0.5, "yRatio": 0.58, "fontSizeSp": 54, "fontName": "Montserrat Bold.ttf", "color": "#DC4E92" },
-        { "key": "date", "text": "december 31", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 18, "fontName": "Montserrat Regular.ttf", "color": "#D4A392" },
-        { "key": "tagline", "text": "live music — Dinner — Celebration", "xRatio": 0.5, "yRatio": 0.727, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+        { "key": "date", "text": "January 1", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#D4A392" },
+        { "key": "tagline", "text": "live music — Dinner — Celebration", "xRatio": 0.5, "yRatio": 0.727, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
         { "key": "venue", "text": "YOUR RESTAURANT,\n135 Green Street, Atlanta", "xRatio": 0.5, "yRatio": 0.895, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" },
-        { "key": "footer", "text": "yourwebsite.com", "xRatio": 0.5, "yRatio": 0.96, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" }
+        { "key": "footer", "text": "yourwebsite.com", "xRatio": 0.5, "yRatio": 0.96, "fontSizeSp": 8, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" }
       ]
     },
     {
