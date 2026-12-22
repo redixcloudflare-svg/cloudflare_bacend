@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-18T00:00:00Z",
   "categories": [
     {
@@ -114,7 +114,7 @@
         "zh": "动物"
       },
       "iconUrl": "/stickers/icons/animals.webp",
-      "order": 5,
+      "order": 6,
       "enabled": true,
       "tintIcon": true,
       "stickers": [
