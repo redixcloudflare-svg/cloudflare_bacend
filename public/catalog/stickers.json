@@ -18,7 +18,18 @@
       "enabled": true,
       "includeLocal": true,
       "tintIcon": true,
-      "stickers": []
+      "stickers": [
+        "/stickers/birthday/birthday_1.webp",
+        "/stickers/birthday/birthday_2.webp",
+        "/stickers/birthday/birthday_3.webp",
+        "/stickers/birthday/birthday_4.webp",
+        "/stickers/birthday/birthday_5.webp",
+        "/stickers/birthday/birthday_6.webp",
+        "/stickers/birthday/birthday_7.webp",
+        "/stickers/birthday/birthday_8.webp",
+        "/stickers/birthday/birthday_9.webp",
+        "/stickers/birthday/birthday_10.webp"
+      ]
     },
     {
       "key": "anniversary_stickers",
