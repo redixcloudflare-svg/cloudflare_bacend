@@ -9,7 +9,18 @@
       "enabled": true,
       "includeLocal": true,
       "tintIcon": true,
-      "stickers": []
+      "stickers": [
+        "/stickers/wedding/wedding_1.webp",
+        "/stickers/wedding/wedding_2.webp",
+        "/stickers/wedding/wedding_3.webp",
+        "/stickers/wedding/wedding_4.webp",
+        "/stickers/wedding/wedding_5.webp",
+        "/stickers/wedding/wedding_6.webp",
+        "/stickers/wedding/wedding_7.webp",
+        "/stickers/wedding/wedding_8.webp",
+        "/stickers/wedding/wedding_9.webp",
+        "/stickers/wedding/wedding_10.webp"
+      ]
     },
     {
       "key": "birthday_stickers",
@@ -81,6 +92,42 @@
         "/stickers/christmas/xmas_6.webp",
         "/stickers/christmas/xmas_7.webp",
         "/stickers/christmas/xmas_8.webp"
+      ]
+    },
+    {
+      "key": "animals_stickers",
+      "title": "Animals",
+      "titleI18n": {
+        "ar": "الحيوانات",
+        "ur": "جانور",
+        "es": "Animales",
+        "fr": "Animaux",
+        "de": "Tiere",
+        "pt": "Animais",
+        "it": "Animali",
+        "tr": "Hayvanlar",
+        "hi": "जानवर",
+        "in": "Hewan",
+        "ru": "Животные",
+        "ja": "動物",
+        "ko": "동물",
+        "zh": "动物"
+      },
+      "iconUrl": "/stickers/icons/animals.webp",
+      "order": 5,
+      "enabled": true,
+      "tintIcon": true,
+      "stickers": [
+        "/stickers/animals/animals_1.webp",
+        "/stickers/animals/animals_2.webp",
+        "/stickers/animals/animals_3.webp",
+        "/stickers/animals/animals_4.webp",
+        "/stickers/animals/animals_5.webp",
+        "/stickers/animals/animals_6.webp",
+        "/stickers/animals/animals_7.webp",
+        "/stickers/animals/animals_8.webp",
+        "/stickers/animals/animals_9.webp",
+        "/stickers/animals/animals_10.webp"
       ]
     }
   ]
