@@ -3,8 +3,29 @@
   "updatedAt": "2026-12-22T07:05:00Z",
   "category": "trending",
   "cards": [
+      {
+      "id": "christmas_card_1",
+      "title": "Holiday Holly Celebration",
+      "category": "christmas_card",
+      "subCategory": "Holiday",
+      "tags": ["christmas", "holly", "gold", "holiday"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/christmas_card_3_preview.webp",
+      "backPath": "/cards/christmas_card_3_back.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#5A341A",
+      "presetId": "holiday_holly_frame",
+      "textFields": [
+        { "key": "header", "text": "With love and joy\nplease join us for the", "xRatio": 0.5, "yRatio": 0.36, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#5A341A" },
+        { "key": "title", "text": "Christmas Gathering\nWith Family", "xRatio": 0.5, "yRatio": 0.49, "fontSizeSp": 30, "fontName": "Alegreya Regular.ttf", "color": "#5A341A" },
+        { "key": "date", "text": "Friday, December 25, 2026\nat 6:30 pm", "xRatio": 0.5, "yRatio": 0.64, "fontSizeSp": 14, "fontName": "Montserrat Regular.ttf", "color": "#5A341A" },
+        { "key": "venue", "text": "St. Andrew's Hall\n456 Oak Avenue", "xRatio": 0.5, "yRatio": 0.75, "fontSizeSp": 13, "fontName": "Alegreya Regular.ttf", "color": "#5A341A" }
+      ]
+    },
     {
-      "id": "new_year_card_1",
+      "id": "new_year_card_2",
       "title": "New Year Eve Party",
       "category": "new_year_card",
       "subCategory": "Party",
@@ -28,7 +49,7 @@
       ]
     },
     {
-      "id": "christmas_card_2",
+      "id": "christmas_card_3",
       "title": "New Year Celebration",
       "category": "new_year_card",
       "subCategory": "Party",
@@ -50,7 +71,7 @@
       ]
     },
     {
-      "id": "trending_card_1",
+      "id": "trending_card_4",
       "title": "Kwanzaa Celebration",
       "category": "trending",
       "subCategory": "Holiday",
