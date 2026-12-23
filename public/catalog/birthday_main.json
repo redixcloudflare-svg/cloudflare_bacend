@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T06:45:00Z",
+  "category": "birthday_main",
+  "cards": [
+    {
+      "id": "birthday_animated_card_1",
+      "title": "Happy Birthday Confetti",
+      "category": "birthday_main",
+      "subCategory": "Animated",
+      "tags": ["birthday", "animated", "confetti", "blue", "cute", "wish"],
+      "isTrending": false,
+      "isPremium": false,
+      "isAnimated": true,
+      "previewPath": "/cards/animatedcards/birthday_animated_card_1_preview.webp",
+      "backPath": "/cards/animatedcards/birthday_animated_card_1_back.webp",
+      "width": 736,
+      "height": 1055,
+      "defaultTextColor": "#111111",
+      "presetId": "birthday_animated_flork_bows",
+      "textFields": [
+        { "key": "message", "text": "Wishing you all the happiness,\ngood health and success in life.\nMay all your dreams come true!", "xRatio": 0.5, "yRatio": 0.765, "fontSizeSp": 15, "fontName": "Handlee Regular.ttf", "color": "#111111" }
+      ]
+    }
+  ]
+}
