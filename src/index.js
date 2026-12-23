@@ -28,7 +28,7 @@ const COMPOSITE_CATEGORY_MAP = {
   birthday_card: ["birthday_card", "folded_birthday_card"],
   folded_birthday_card: ["folded_birthday_card"],
   folded_birthday: ["folded_birthday_card"],
-  birthday_invites: ["birthday_invites", "birthday_card"],
+  birthday_invites: ["birthday_invites", "birthday_card", "birthday_main"],
   wedding_main: ["wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
   wedding: ["wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
   baby_main: ["baby_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
