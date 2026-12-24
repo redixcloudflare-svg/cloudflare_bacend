@@ -346,6 +346,45 @@ async function handleConsumeCredit(request, env) {
   });
 }
 
+const ECARD_FILENAMES = ["front.webp", "inside_left.webp", "inside_right.webp", "back.webp", "card.json"];
+const ECARD_FREE_MAX_ACTIVE = 1;
+const ECARD_FREE_EXPIRES_DAYS = 7;
+const ECARD_FREE_DAILY_CAP = 5;
+const ECARD_PRO_MAX_ACTIVE = 3;
+const ECARD_PRO_EXPIRES_DAYS = 15;
+const ECARD_PRO_DAILY_CAP = 15;
+
+let ecardTablesInitialized = false;
+
+async function ensureEcardTables(db) {
+  if (ecardTablesInitialized || !db) return;
+  await db.batch([
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS ecard_shares (
+        card_id TEXT PRIMARY KEY,
+        user_key TEXT NOT NULL,
+        title TEXT NOT NULL,
+        is_premium INTEGER NOT NULL DEFAULT 0,
+        total_bytes INTEGER NOT NULL DEFAULT 0,
+        expires_at TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    `),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_ecard_shares_user_created ON ecard_shares (user_key, created_at ASC)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_ecard_shares_expires_at ON ecard_shares (expires_at)"),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS ecard_daily_uploads (
+        user_key TEXT NOT NULL,
+        date_utc TEXT NOT NULL,
+        upload_count INTEGER NOT NULL DEFAULT 0,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (user_key, date_utc)
+      )
+    `)
+  ]);
+  ecardTablesInitialized = true;
+}
+
 function generateCardId(length = 10) {
   const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
   const random = new Uint8Array(length);
@@ -357,17 +396,24 @@ function generateCardId(length = 10) {
   return out;
 }
 
-async function uploadToSupabaseStorage(supabaseUrl, bucket, serviceKey, objectPath, body, contentType) {
-  const targetUrl = `${supabaseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/${objectPath}`;
+function buildSupabaseHeaders(serviceKey, extraHeaders = {}) {
   const headers = {
     apikey: serviceKey,
-    "content-type": contentType,
-    "x-upsert": "true",
-    "cache-control": "public, max-age=31536000"
+    ...extraHeaders
   };
   if (!serviceKey.startsWith("sb_secret_")) {
     headers.authorization = `Bearer ${serviceKey}`;
   }
+  return headers;
+}
+
+async function uploadToSupabaseStorage(supabaseUrl, bucket, serviceKey, objectPath, body, contentType) {
+  const targetUrl = `${supabaseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/${objectPath}`;
+  const headers = buildSupabaseHeaders(serviceKey, {
+    "content-type": contentType,
+    "x-upsert": "true",
+    "cache-control": "public, max-age=31536000"
+  });
   const res = await fetch(targetUrl, {
     method: "POST",
     headers,
@@ -379,12 +425,61 @@ async function uploadToSupabaseStorage(supabaseUrl, bucket, serviceKey, objectPa
   }
 }
 
+async function deleteSupabaseCardObjects(supabaseUrl, bucket, serviceKey, cardId) {
+  if (!supabaseUrl || !bucket || !serviceKey || !cardId) return;
+  const headers = buildSupabaseHeaders(serviceKey);
+  await Promise.allSettled(
+    ECARD_FILENAMES.map((filename) => {
+      const targetUrl = `${supabaseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/invites/${cardId}/${filename}`;
+      return fetch(targetUrl, { method: "DELETE", headers });
+    })
+  );
+}
+
+async function deleteCardIdsFromD1AndStorage(env, cardIds) {
+  if (!cardIds || cardIds.length === 0) return;
+  const supabaseUrl = (env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const bucket = (env.SUPABASE_BUCKET || "ecard-invites").trim();
+  const serviceKey = (env.SUPABASE_SERVICE_KEY || "").trim();
+
+  await Promise.allSettled(
+    cardIds.map((cardId) => deleteSupabaseCardObjects(supabaseUrl, bucket, serviceKey, cardId))
+  );
+
+  if (env.DB) {
+    await env.DB.batch(
+      cardIds.map((cardId) => env.DB.prepare("DELETE FROM ecard_shares WHERE card_id = ?").bind(cardId))
+    );
+  }
+}
+
+async function cleanupExpiredEcards(env, limit = 100) {
+  const supabaseUrl = (env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const bucket = (env.SUPABASE_BUCKET || "ecard-invites").trim();
+  const serviceKey = (env.SUPABASE_SERVICE_KEY || "").trim();
+  if (!env.DB || !supabaseUrl || !bucket || !serviceKey) return 0;
+
+  await ensureEcardTables(env.DB);
+  const nowIso = new Date().toISOString();
+  const expiredRows = await env.DB.prepare(
+    "SELECT card_id FROM ecard_shares WHERE expires_at <= ? ORDER BY expires_at ASC LIMIT ?"
+  )
+    .bind(nowIso, limit)
+    .all();
+
+  const cardIds = (expiredRows.results || []).map((r) => r.card_id).filter(Boolean);
+  if (cardIds.length === 0) return 0;
+
+  await deleteCardIdsFromD1AndStorage(env, cardIds);
+  return cardIds.length;
+}
+
 async function handleEcardUpload(request, env) {
   const supabaseUrl = (env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
   const bucket = (env.SUPABASE_BUCKET || "ecard-invites").trim();
   const serviceKey = (env.SUPABASE_SERVICE_KEY || "").trim();
 
-  if (!supabaseUrl || !bucket || !serviceKey) {
+  if (!supabaseUrl || !bucket || !serviceKey || !env.DB) {
     return jsonResponse({ ok: false, error: "ecard_storage_not_configured" }, 503);
   }
 
@@ -395,6 +490,97 @@ async function handleEcardUpload(request, env) {
     return jsonResponse({ ok: false, error: "invalid_multipart_body" }, 400);
   }
 
+  const userKey = normalizeUserKey(formData.get("deviceId"));
+  if (!userKey) {
+    return jsonResponse({ ok: false, error: "invalid_device_id" }, 400);
+  }
+
+  const rawPremium = String(formData.get("isPremium") || "").trim().toLowerCase();
+  const isPremium = rawPremium === "1" || rawPremium === "true";
+  const maxActive = isPremium ? ECARD_PRO_MAX_ACTIVE : ECARD_FREE_MAX_ACTIVE;
+  const expiresDays = isPremium ? ECARD_PRO_EXPIRES_DAYS : ECARD_FREE_EXPIRES_DAYS;
+  const dailyCap = isPremium ? ECARD_PRO_DAILY_CAP : ECARD_FREE_DAILY_CAP;
+
+  const rawReplace = String(formData.get("replaceExisting") || "").trim().toLowerCase();
+  const replaceExisting = rawReplace === "1" || rawReplace === "true";
+  const requestedReplaceId = String(formData.get("replaceCardId") || "").trim();
+
+  await ensureEcardTables(env.DB);
+  const { nowIso, dateUtc, resetsAtUtc } = getUtcDayBounds();
+
+  const expiredUserRows = await env.DB.prepare(
+    "SELECT card_id FROM ecard_shares WHERE user_key = ? AND expires_at <= ?"
+  )
+    .bind(userKey, nowIso)
+    .all();
+  const expiredUserIds = (expiredUserRows.results || []).map((r) => r.card_id).filter(Boolean);
+  if (expiredUserIds.length > 0) {
+    await deleteCardIdsFromD1AndStorage(env, expiredUserIds);
+  }
+
+  const dailyRow = await env.DB.prepare(
+    "SELECT upload_count FROM ecard_daily_uploads WHERE user_key = ? AND date_utc = ?"
+  )
+    .bind(userKey, dateUtc)
+    .first();
+  const dailyUsed = dailyRow?.upload_count ?? 0;
+  if (dailyUsed >= dailyCap) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: "daily_upload_limit_reached",
+        dailyLimit: dailyCap,
+        dailyUsed,
+        dateUtc,
+        resetsAtUtc
+      },
+      429
+    );
+  }
+
+  const activeRows = await env.DB.prepare(
+    "SELECT card_id, title, is_premium, total_bytes, expires_at, created_at FROM ecard_shares WHERE user_key = ? AND expires_at > ? ORDER BY created_at ASC"
+  )
+    .bind(userKey, nowIso)
+    .all();
+  const activeCards = activeRows.results || [];
+
+  const cardsToReplace = [];
+  if (activeCards.length >= maxActive) {
+    if (!replaceExisting) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: "active_limit_reached",
+          maxActive,
+          activeCount: activeCards.length,
+          expiresDays,
+          activeCards: activeCards.map((row) => ({
+            id: row.card_id,
+            title: row.title,
+            createdAt: row.created_at,
+            expiresAt: row.expires_at
+          }))
+        },
+        409
+      );
+    }
+
+    const needToRemove = activeCards.length - maxActive + 1;
+    if (requestedReplaceId) {
+      const chosen = activeCards.find((row) => row.card_id === requestedReplaceId);
+      if (chosen) {
+        cardsToReplace.push(chosen.card_id);
+      }
+    }
+    for (const row of activeCards) {
+      if (cardsToReplace.length >= needToRemove) break;
+      if (!cardsToReplace.includes(row.card_id)) {
+        cardsToReplace.push(row.card_id);
+      }
+    }
+  }
+
   const maxBytes = 2 * 1024 * 1024;
   const pageEntries = [
     { field: "front", filename: "front.webp", jsonKey: "frontUrl", required: true },
@@ -403,38 +589,51 @@ async function handleEcardUpload(request, env) {
     { field: "back", filename: "back.webp", jsonKey: "backUrl", required: false }
   ];
 
+  const preparedParts = [];
+  let totalBytes = 0;
+  for (const item of pageEntries) {
+    const part = formData.get(item.field);
+    if (!part || typeof part.arrayBuffer !== "function") {
+      if (item.required) {
+        return jsonResponse({ ok: false, error: `missing_${item.field}` }, 400);
+      }
+      continue;
+    }
+    const bytes = await part.arrayBuffer();
+    if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
+      return jsonResponse({ ok: false, error: `invalid_size_${item.field}` }, 400);
+    }
+    const mime = (part.type || "image/webp").startsWith("image/") ? part.type : "image/webp";
+    totalBytes += bytes.byteLength;
+    preparedParts.push({ ...item, bytes, mime });
+  }
+
   const cardId = generateCardId(10);
+  const createdMs = Date.now();
+  const createdAt = new Date(createdMs).toISOString();
+  const expiresAt = new Date(createdMs + expiresDays * 24 * 60 * 60 * 1000).toISOString();
   const publicBase = `${supabaseUrl}/storage/v1/object/public/${encodeURIComponent(bucket)}/invites/${cardId}`;
+  const cardTitle = String(formData.get("title") || "Invitation Maker eCard").trim().slice(0, 100);
   const cardPayload = {
     id: cardId,
-    title: String(formData.get("title") || "Invitation Maker eCard").trim().slice(0, 100),
+    title: cardTitle,
     subtitle: String(formData.get("subtitle") || "Online Foldable Card").trim().slice(0, 120),
-    createdAt: new Date().toISOString()
+    createdAt,
+    expiresAt,
+    expiresDays
   };
 
   try {
-    for (const item of pageEntries) {
-      const part = formData.get(item.field);
-      if (!part || typeof part.arrayBuffer !== "function") {
-        if (item.required) {
-          return jsonResponse({ ok: false, error: `missing_${item.field}` }, 400);
-        }
-        continue;
-      }
-      const bytes = await part.arrayBuffer();
-      if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
-        return jsonResponse({ ok: false, error: `invalid_size_${item.field}` }, 400);
-      }
-      const mime = (part.type || "image/webp").startsWith("image/") ? part.type : "image/webp";
+    for (const part of preparedParts) {
       await uploadToSupabaseStorage(
         supabaseUrl,
         bucket,
         serviceKey,
-        `invites/${cardId}/${item.filename}`,
-        bytes,
-        mime
+        `invites/${cardId}/${part.filename}`,
+        part.bytes,
+        part.mime
       );
-      cardPayload[item.jsonKey] = `${publicBase}/${item.filename}`;
+      cardPayload[part.jsonKey] = `${publicBase}/${part.filename}`;
     }
 
     await uploadToSupabaseStorage(
@@ -446,7 +645,25 @@ async function handleEcardUpload(request, env) {
       "application/json; charset=utf-8"
     );
   } catch (err) {
+    await deleteSupabaseCardObjects(supabaseUrl, bucket, serviceKey, cardId).catch(() => {});
     return jsonResponse({ ok: false, error: "storage_upload_failed", detail: String(err?.message || err) }, 502);
+  }
+
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO ecard_shares (card_id, user_key, title, is_premium, total_bytes, expires_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).bind(cardId, userKey, cardTitle, isPremium ? 1 : 0, totalBytes, expiresAt, createdAt),
+    env.DB.prepare(
+      `INSERT INTO ecard_daily_uploads (user_key, date_utc, upload_count, updated_at)
+       VALUES (?, ?, 1, ?)
+       ON CONFLICT(user_key, date_utc)
+       DO UPDATE SET upload_count = upload_count + 1, updated_at = excluded.updated_at`
+    ).bind(userKey, dateUtc, createdAt)
+  ]);
+
+  if (cardsToReplace.length > 0) {
+    await deleteCardIdsFromD1AndStorage(env, cardsToReplace);
   }
 
   const viewerBase = (env.ECARD_VIEWER_BASE_URL || "").trim();
@@ -459,11 +676,19 @@ async function handleEcardUpload(request, env) {
     id: cardId,
     viewerUrl,
     cardJsonUrl: `${publicBase}/card.json`,
+    expiresAt,
+    expiresDays,
+    maxActive,
+    replacedCardIds: cardsToReplace,
     card: cardPayload
   });
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(cleanupExpiredEcards(env, 100));
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
