@@ -16,8 +16,9 @@ Live backend URL: `https://invitation-card-maker-api.redixcloudflare.workers.dev
 
 ## Step 1: Get & Fetch the GitHub Repository First
 
-Before editing or adding any card, make sure your GitHub account has **Collaborator** access to:
-`https://github.com/redixcloudflare-svg/cloudflare_bacend`
+This repository (`https://github.com/redixcloudflare-svg/cloudflare_bacend`) is **public** (anyone can view/clone it), and to **upload or push changes**, make sure the admin has added your GitHub account as a **Collaborator**.
+
+> **Security Rule (Public Repo):** Never upload `.dev.vars`, API tokens, or secret keys to this repository! Only add card images (`public/`), catalog JSONs (`public/catalog/`), and stickers (`public/stickers/`).
 
 Pick whichever option you prefer to download (`clone`) and update (`fetch` / `pull`) the repo first:
 
@@ -77,11 +78,12 @@ Open `public/catalog/` and pick the `.json` file where your card should appear:
 | Where You Want the Card to Appear in the App | File to Edit (`public/catalog/`) |
 |---|---|
 | **Home -> Trending Now** & **Trending Tab** | `trending.json` |
-| **Birthday / Birthday Invites / Kids Birthday** | `birthday_main.json` (or `birthday_card.json` / `birthday_invites.json` / `kids_birthday_card.json`) |
+| **Birthday** *(category tile)* | `birthday_card.json` (or `birthday_main.json` / `kids_birthday_card.json` / `birthday_invites.json`) |
 | **Folded Birthday Cards (4-page)** | `folded_birthday_card.json` |
-| **Wedding / Engagement / Anniversary** | `wedding_card.json` (or `wedding_main.json` / `engagement_card.json` / `anniversary_card.json`) |
-| **Baby Shower / Gender Reveal / Birth** | `babyshower_card.json` (or `baby_main.json` / `gender_reveal.json` / `birth_card.json`) |
-| **Housewarming / New House** | `housewarming_card.json` |
+| **Wedding** *(category tile)* | `wedding_card.json` *(or `wedding_main.json` for main Wedding hub)* |
+| **Engagement** / **Anniversary** / **Party** | `engagement_card.json` / `anniversary_card.json` / `party_card.json` |
+| **Baby Shower** / **Gender Reveal** / **Birth** | `babyshower_card.json` / `gender_reveal.json` / `birth_card.json` *(or `baby_main.json`)* |
+| **New House / Housewarming** | `housewarming_card.json` |
 | **Christmas** *(Seasonal Category)* | `christmas_card.json` |
 | **Baptism** *(Seasonal Category)* | `baptism_card.json` |
 | **Stickers** | `stickers.json` |
@@ -318,7 +320,7 @@ git push origin main
 2. Go to `public/catalog/<file>.json` -> **Pencil icon** -> paste card JSON & bump `"version"` -> **Commit changes** to `main`.
 
 ### Verify Auto-Deploy:
-Open the **Actions** tab on GitHub -> **Deploy Cloudflare Worker** -> wait ~1 minute until the green checkmark appears. Your new cards are now **LIVE** in the app!
+Open `https://github.com/redixcloudflare-svg/cloudflare_bacend/actions` (**Deploy Cloudflare Worker**) and wait ~1 minute until the green checkmark appears. Your new cards are now **LIVE** in the app!
 
 ---
 
