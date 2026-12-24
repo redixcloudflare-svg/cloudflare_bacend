@@ -4,6 +4,8 @@ Cloudflare Workers Static Assets + D1 backend serving paginated card catalogs (`
 
 Live Worker URL: `https://invitation-card-maker-api.redixcloudflare.workers.dev`
 
+> **Marketing & Design Team:** Follow the step-by-step beginner guide in [MARKETING_CARDS_GUIDE.md](MARKETING_CARDS_GUIDE.md) to add new cards, animated cards, stickers, and seasonal categories.
+
 ---
 
 ## 1. One-Time GitHub Auto-Deploy Setup
@@ -14,7 +16,7 @@ Add these **2 Repository Secrets** in GitHub (**Repo -> Settings -> Secrets and 
 
 | Secret Name | Value / How to Get |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | Cloudflare Dashboard (`Redixcloudflare@gmail.com`) -> **My Profile -> API Tokens -> Create Token** -> use **Edit Cloudflare Workers** template, and ensure **D1:Edit** + **Account Settings:Read** permissions are included. |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare Dashboard (project Cloudflare account) -> **My Profile -> API Tokens -> Create Token** -> use **Edit Cloudflare Workers** template, and ensure **D1:Edit** + **Account Settings:Read** permissions are included. |
 | `CLOUDFLARE_ACCOUNT_ID` | `9d98d1e6cbce13d8842e226f3c048893` |
 
 *(You can also trigger a manual run anytime from the GitHub **Actions** tab -> **Deploy Cloudflare Worker** -> **Run workflow**.)*
