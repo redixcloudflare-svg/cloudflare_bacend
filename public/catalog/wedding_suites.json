@@ -74,7 +74,7 @@
               "xRatio": 0.498,
               "yRatio": 0.251,
               "widthRatio": 0.370,
-              "heightRatio": 0.260,
+              "heightRatio": 0.265,
               "shape": "round_rect",
               "cornerRadiusDp": 6,
               "placeholderLabel": "Groom Photo"
@@ -83,7 +83,7 @@
               "xRatio": 0.500,
               "yRatio": 0.748,
               "widthRatio": 0.370,
-              "heightRatio": 0.260,
+              "heightRatio": 0.265,
               "shape": "round_rect",
               "cornerRadiusDp": 6,
               "placeholderLabel": "Bride Photo"
@@ -309,8 +309,8 @@
           "backPath": "/cards/weddingsuite/page_14.webp",
           "defaultTextColor": "#4A2C2A",
           "textFields": [
-            { "key": "closing_line", "text": "We cannot wait to see you there", "xRatio": 0.5, "yRatio": 0.355, "fontSizeSp": 24, "fontName": "Inter Regular.ttf", "color": "#4A2C2A" },
-            { "key": "closing_couple", "text": "Irfan &\nJameela", "xRatio": 0.5, "yRatio": 0.525, "fontSizeSp": 60, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" },
+            { "key": "closing_line", "text": "We cannot wait to see you there", "xRatio": 0.5, "yRatio": 0.355, "fontSizeSp": 16, "fontName": "Inter Regular.ttf", "color": "#4A2C2A" },
+            { "key": "closing_couple", "text": "Irfan &\nJameela", "xRatio": 0.5, "yRatio": 0.525, "fontSizeSp": 40, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" },
             { "key": "brand_love", "text": "Love", "xRatio": 0.52, "yRatio": 0.752, "fontSizeSp": 13, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" }
           ]
         }
