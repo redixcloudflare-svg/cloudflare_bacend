@@ -52,8 +52,8 @@
           "backPath": "/cards/weddingsuite/page_3.webp",
           "defaultTextColor": "#4A2C2A",
           "textFields": [
-            { "key": "bride_name_small", "text": "Jameela", "xRatio": 0.16, "yRatio": 0.195, "fontSizeSp": 11, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
-            { "key": "groom_name_small", "text": "Irfan", "xRatio": 0.84, "yRatio": 0.195, "fontSizeSp": 11, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "bride_name_small", "text": "Jameela", "xRatio": 0.16, "yRatio": 0.195, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "groom_name_small", "text": "Irfan", "xRatio": 0.84, "yRatio": 0.195, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
             { "key": "bride_contact_1_name", "text": "Sarah", "xRatio": 0.152, "yRatio": 0.728, "fontSizeSp": 10.5, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
             { "key": "bride_contact_1_phone", "text": "+1 234 567 8901", "xRatio": 0.324, "yRatio": 0.728, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
             { "key": "bride_contact_2_name", "text": "Nadia", "xRatio": 0.152, "yRatio": 0.853, "fontSizeSp": 10.5, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
