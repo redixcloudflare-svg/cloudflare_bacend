@@ -1,0 +1,223 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-28T11:55:00Z",
+  "category": "wedding_suites",
+  "cards": [
+    {
+      "id": "wedding_invite_suite_1",
+      "title": "Royal Maroon Wedding Suite",
+      "category": "wedding_suites",
+      "subCategory": "Wedding Invite",
+      "tags": ["wedding", "suite", "maroon", "gold", "floral", "indian", "nikkah", "mehndi"],
+      "isTrending": true,
+      "isPremium": false,
+      "isFolded": true,
+      "previewPath": "/cards/weddingsuite/preview_image.webp",
+      "backPath": "/cards/weddingsuite/landing_wax_page.webp",
+      "width": 1440,
+      "height": 2011,
+      "defaultTextColor": "#4A2C2A",
+      "pages": [
+        {
+          "title": "Envelope",
+          "previewPath": "/cards/weddingsuite/landing_wax_page.webp",
+          "backPath": "/cards/weddingsuite/landing_wax_page.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": []
+        },
+        {
+          "title": "Cover",
+          "previewPath": "/cards/weddingsuite/page_1.webp",
+          "backPath": "/cards/weddingsuite/page_1.webp",
+          "defaultTextColor": "#D8AE68",
+          "textFields": [
+            { "key": "couple_title", "text": "Irfan Weds\nJameela", "xRatio": 0.5, "yRatio": 0.135, "fontSizeSp": 28, "fontName": "Great Vibes Regular.ttf", "color": "#D8AE68" }
+          ]
+        },
+        {
+          "title": "Blessing",
+          "previewPath": "/cards/weddingsuite/page_2.webp",
+          "backPath": "/cards/weddingsuite/page_2.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": [
+            { "key": "bismillah_verse", "text": "In the name of God,\nthe most Gracious,\nthe most Merciful", "xRatio": 0.5, "yRatio": 0.375, "fontSizeSp": 14.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "with_love", "text": "With Love", "xRatio": 0.5, "yRatio": 0.50, "fontSizeSp": 13.5, "fontName": "Montserrat Medium.ttf", "color": "#B48A4E" },
+            { "key": "invite_line", "text": "We cannot wait to\ncelebrate with you.", "xRatio": 0.5, "yRatio": 0.568, "fontSizeSp": 13.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "couple_names", "text": "Irfan Weds\nJameela", "xRatio": 0.5, "yRatio": 0.745, "fontSizeSp": 30, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" }
+          ]
+        },
+        {
+          "title": "Families",
+          "previewPath": "/cards/weddingsuite/page_3.webp",
+          "backPath": "/cards/weddingsuite/page_3.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": [
+            { "key": "bride_name_small", "text": "Jameela", "xRatio": 0.16, "yRatio": 0.195, "fontSizeSp": 11, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "groom_name_small", "text": "Irfan", "xRatio": 0.84, "yRatio": 0.195, "fontSizeSp": 11, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "bride_contact_1_name", "text": "Sarah", "xRatio": 0.152, "yRatio": 0.728, "fontSizeSp": 10.5, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "bride_contact_1_phone", "text": "+1 234 567 8901", "xRatio": 0.324, "yRatio": 0.728, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "bride_contact_2_name", "text": "Nadia", "xRatio": 0.152, "yRatio": 0.853, "fontSizeSp": 10.5, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "bride_contact_2_phone", "text": "+1 234 567 8902", "xRatio": 0.324, "yRatio": 0.853, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "groom_contact_1_name", "text": "Adam", "xRatio": 0.622, "yRatio": 0.728, "fontSizeSp": 10.5, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "groom_contact_1_phone", "text": "+1 234 567 8903", "xRatio": 0.796, "yRatio": 0.728, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "groom_contact_2_name", "text": "Omar", "xRatio": 0.622, "yRatio": 0.853, "fontSizeSp": 10.5, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "groom_contact_2_phone", "text": "+1 234 567 8904", "xRatio": 0.796, "yRatio": 0.853, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" }
+          ]
+        },
+        {
+          "title": "Portraits",
+          "previewPath": "/cards/weddingsuite/page_4.webp",
+          "backPath": "/cards/weddingsuite/page_4.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": [
+            { "key": "groom_portrait_name", "text": "Irfan Malik", "xRatio": 0.5, "yRatio": 0.425, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "bride_portrait_name", "text": "Jameela Noor", "xRatio": 0.5, "yRatio": 0.922, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" }
+          ]
+        },
+        {
+          "title": "Countdown",
+          "previewPath": "/cards/weddingsuite/page_5.webp",
+          "backPath": "/cards/weddingsuite/page_5.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "wedding_date", "text": "Until 4 July 2027", "xRatio": 0.5, "yRatio": 0.265, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "cd_days", "text": "188 days", "xRatio": 0.286, "yRatio": 0.472, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "cd_hours", "text": "12 hours", "xRatio": 0.707, "yRatio": 0.472, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "cd_minutes", "text": "30 minutes", "xRatio": 0.286, "yRatio": 0.658, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "cd_seconds", "text": "50 seconds", "xRatio": 0.707, "yRatio": 0.658, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" }
+          ]
+        },
+        {
+          "title": "Programs",
+          "previewPath": "/cards/weddingsuite/page_6.webp",
+          "backPath": "/cards/weddingsuite/page_6.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": [
+            { "key": "prog_1_name", "text": "Dholki", "xRatio": 0.20, "yRatio": 0.268, "fontSizeSp": 18, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "prog_1_date", "text": "4 July 2027", "xRatio": 0.48, "yRatio": 0.268, "fontSizeSp": 12.5, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "prog_1_venue", "text": "Royal Rose\nGarden", "xRatio": 0.77, "yRatio": 0.268, "fontSizeSp": 9.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+
+            { "key": "prog_2_name", "text": "Mehndi", "xRatio": 0.20, "yRatio": 0.415, "fontSizeSp": 18, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "prog_2_date", "text": "7 July 2027", "xRatio": 0.48, "yRatio": 0.415, "fontSizeSp": 12.5, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "prog_2_venue", "text": "Emerald\nPavilion", "xRatio": 0.77, "yRatio": 0.415, "fontSizeSp": 9.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+
+            { "key": "prog_3_name", "text": "Nikkah", "xRatio": 0.20, "yRatio": 0.563, "fontSizeSp": 18, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "prog_3_date", "text": "9 July 2027", "xRatio": 0.48, "yRatio": 0.563, "fontSizeSp": 12.5, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "prog_3_venue", "text": "Grand Crescent\nHall", "xRatio": 0.77, "yRatio": 0.563, "fontSizeSp": 9.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+
+            { "key": "prog_4_name", "text": "Barat", "xRatio": 0.20, "yRatio": 0.710, "fontSizeSp": 18, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "prog_4_date", "text": "11 July 2027", "xRatio": 0.48, "yRatio": 0.710, "fontSizeSp": 12.5, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "prog_4_venue", "text": "Sapphire\nBallroom", "xRatio": 0.77, "yRatio": 0.710, "fontSizeSp": 9.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+
+            { "key": "prog_5_name", "text": "Walima", "xRatio": 0.20, "yRatio": 0.858, "fontSizeSp": 18, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "prog_5_date", "text": "14 July 2027", "xRatio": 0.48, "yRatio": 0.858, "fontSizeSp": 12.5, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
+            { "key": "prog_5_venue", "text": "Pearl Courtyard\nTerrace", "xRatio": 0.77, "yRatio": 0.858, "fontSizeSp": 9.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" }
+          ]
+        },
+        {
+          "title": "Welcome",
+          "previewPath": "/cards/weddingsuite/page_7.webp",
+          "backPath": "/cards/weddingsuite/page_7.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "header_names", "text": "Irfan & Jameela", "xRatio": 0.5, "yRatio": 0.105, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
+            { "key": "greeting_line", "text": "Dear Friends\nand Family", "xRatio": 0.5, "yRatio": 0.305, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "welcome_msg", "text": "With joyful hearts, we are\ndelighted to invite you to\nshare in the celebration of\nour wedding\nfrom 4th to 14th July\n2027.", "xRatio": 0.5, "yRatio": 0.515, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "tag_dholki", "text": "Dholki", "xRatio": 0.224, "yRatio": 0.839, "fontSizeSp": 11, "fontName": "Montserrat Medium.ttf", "color": "#4A2C2A" },
+            { "key": "tag_mehndi", "text": "Mehndi", "xRatio": 0.50, "yRatio": 0.839, "fontSizeSp": 11, "fontName": "Montserrat Medium.ttf", "color": "#4A2C2A" },
+            { "key": "tag_nikkah", "text": "Nikkah", "xRatio": 0.775, "yRatio": 0.839, "fontSizeSp": 11, "fontName": "Montserrat Medium.ttf", "color": "#4A2C2A" },
+            { "key": "tag_barat", "text": "Barat", "xRatio": 0.362, "yRatio": 0.931, "fontSizeSp": 11, "fontName": "Montserrat Medium.ttf", "color": "#4A2C2A" },
+            { "key": "tag_walima", "text": "Walima", "xRatio": 0.638, "yRatio": 0.931, "fontSizeSp": 11, "fontName": "Montserrat Medium.ttf", "color": "#4A2C2A" }
+          ]
+        },
+        {
+          "title": "Dholki",
+          "previewPath": "/cards/weddingsuite/page_8.webp",
+          "backPath": "/cards/weddingsuite/page_8.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "event_title", "text": "Dholki", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "event_details", "text": "4 July 2027\nRoyal Rose Garden\n06:00 PM\nFestive Traditional Wear", "xRatio": 0.5, "yRatio": 0.732, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "map_label", "text": "View On Map", "xRatio": 0.5, "yRatio": 0.843, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "calendar_label", "text": "+ add to calendar", "xRatio": 0.5, "yRatio": 0.905, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+          ]
+        },
+        {
+          "title": "Mehndi",
+          "previewPath": "/cards/weddingsuite/page_9.webp",
+          "backPath": "/cards/weddingsuite/page_9.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "event_title", "text": "Mehndi", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "event_details", "text": "7 July 2027\nEmerald Pavilion\n07:00 PM\nBright Festive Attire", "xRatio": 0.5, "yRatio": 0.732, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "map_label", "text": "View On Map", "xRatio": 0.5, "yRatio": 0.843, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "calendar_label", "text": "+ add to calendar", "xRatio": 0.5, "yRatio": 0.905, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+          ]
+        },
+        {
+          "title": "Nikkah",
+          "previewPath": "/cards/weddingsuite/page_10.webp",
+          "backPath": "/cards/weddingsuite/page_10.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "event_title", "text": "Nikkah", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "event_details", "text": "9 July 2027\nGrand Crescent Hall\n04:00 PM\nGraceful Formal Attire", "xRatio": 0.5, "yRatio": 0.732, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "map_label", "text": "View On Map", "xRatio": 0.5, "yRatio": 0.843, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "calendar_label", "text": "+ add to calendar", "xRatio": 0.5, "yRatio": 0.905, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+          ]
+        },
+        {
+          "title": "Barat",
+          "previewPath": "/cards/weddingsuite/page_11.webp",
+          "backPath": "/cards/weddingsuite/page_11.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "event_title", "text": "Barat", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "event_details", "text": "11 July 2027\nSapphire Ballroom\n07:30 PM\nEvening Formal Wear", "xRatio": 0.5, "yRatio": 0.732, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "map_label", "text": "View On Map", "xRatio": 0.5, "yRatio": 0.843, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "calendar_label", "text": "+ add to calendar", "xRatio": 0.5, "yRatio": 0.905, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+          ]
+        },
+        {
+          "title": "Walima",
+          "previewPath": "/cards/weddingsuite/page_12.webp",
+          "backPath": "/cards/weddingsuite/page_12.webp",
+          "defaultTextColor": "#FFFFFF",
+          "textFields": [
+            { "key": "event_title", "text": "Walima", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
+            { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
+            { "key": "event_details", "text": "14 July 2027\nPearl Courtyard Terrace\n07:30 PM\nClassic Reception Attire", "xRatio": 0.5, "yRatio": 0.732, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "map_label", "text": "View On Map", "xRatio": 0.5, "yRatio": 0.843, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
+            { "key": "calendar_label", "text": "+ add to calendar", "xRatio": 0.5, "yRatio": 0.905, "fontSizeSp": 11, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" }
+          ]
+        },
+        {
+          "title": "FAQ",
+          "previewPath": "/cards/weddingsuite/page_13.webp",
+          "backPath": "/cards/weddingsuite/page_13.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": [
+            { "key": "faq_1", "text": "What should I wear ?\nTraditional or formal evening attire\nis warmly welcomed for every event.", "xRatio": 0.5, "yRatio": 0.35, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "faq_2", "text": "Can I bring my family ?\nYes, we would love to celebrate with\nyour family—kindly RSVP with guests.", "xRatio": 0.5, "yRatio": 0.594, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "faq_3", "text": "Where do I park ?\nComplimentary guest & valet parking\nis available at the main entrance.", "xRatio": 0.5, "yRatio": 0.762, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" }
+          ]
+        },
+        {
+          "title": "Closing",
+          "previewPath": "/cards/weddingsuite/page_14.webp",
+          "backPath": "/cards/weddingsuite/page_14.webp",
+          "defaultTextColor": "#4A2C2A",
+          "textFields": [
+            { "key": "closing_line", "text": "We cannot wait to see you there", "xRatio": 0.5, "yRatio": 0.355, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
+            { "key": "closing_couple", "text": "Irfan &\nJameela", "xRatio": 0.5, "yRatio": 0.525, "fontSizeSp": 30, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" },
+            { "key": "brand_love", "text": "Love", "xRatio": 0.52, "yRatio": 0.752, "fontSizeSp": 13, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" }
+          ]
+        }
+      ]
+    }
+  ]
+}

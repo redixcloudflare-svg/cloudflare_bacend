@@ -19,8 +19,8 @@ const MAX_PAGE_SIZE = 50;
 const TEXT_ENCODER = new TextEncoder();
 
 const COMPOSITE_CATEGORY_MAP = {
-  trending_cloud: ["trending"],
-  trending: ["trending"],
+  trending_cloud: ["wedding_suites", "trending"],
+  trending: ["wedding_suites", "trending"],
   christmas: ["christmas_card"],
   baptism: ["baptism_card"],
   birthday_main: ["birthday_main", "birthday_card", "kids_birthday_card", "birthday_invites"],
@@ -29,8 +29,10 @@ const COMPOSITE_CATEGORY_MAP = {
   folded_birthday_card: ["folded_birthday_card"],
   folded_birthday: ["folded_birthday_card"],
   birthday_invites: ["birthday_invites", "birthday_card", "birthday_main"],
-  wedding_main: ["wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
-  wedding: ["wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
+  wedding_suites: ["wedding_suites"],
+  wedding_card: ["wedding_suites", "wedding_card"],
+  wedding_main: ["wedding_suites", "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
+  wedding: ["wedding_suites", "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
   baby_main: ["baby_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
   birth_main: ["birth_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
   baby: ["baby_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
@@ -428,8 +430,32 @@ async function uploadToSupabaseStorage(supabaseUrl, bucket, serviceKey, objectPa
 async function deleteSupabaseCardObjects(supabaseUrl, bucket, serviceKey, cardId) {
   if (!supabaseUrl || !bucket || !serviceKey || !cardId) return;
   const headers = buildSupabaseHeaders(serviceKey);
+  const targets = new Set(ECARD_FILENAMES);
+  let matchedPages = false;
+  try {
+    const cardRes = await fetch(
+      `${supabaseUrl}/storage/v1/object/public/${encodeURIComponent(bucket)}/invites/${cardId}/card.json`,
+      { method: "GET" }
+    );
+    if (cardRes.ok) {
+      const cardData = await cardRes.json();
+      if (Array.isArray(cardData?.pages)) {
+        matchedPages = true;
+        for (let i = 0; i < cardData.pages.length; i++) {
+          targets.add(`page_${i}.webp`);
+        }
+      }
+    }
+  } catch {
+    // Fallback to clearing full multi-page range if card.json could not be fetched
+  }
+  if (!matchedPages) {
+    for (let i = 0; i < 15; i++) {
+      targets.add(`page_${i}.webp`);
+    }
+  }
   await Promise.allSettled(
-    ECARD_FILENAMES.map((filename) => {
+    Array.from(targets).map((filename) => {
       const targetUrl = `${supabaseUrl}/storage/v1/object/${encodeURIComponent(bucket)}/invites/${cardId}/${filename}`;
       return fetch(targetUrl, { method: "DELETE", headers });
     })
@@ -582,30 +608,53 @@ async function handleEcardUpload(request, env) {
   }
 
   const maxBytes = 2 * 1024 * 1024;
-  const pageEntries = [
-    { field: "front", filename: "front.webp", jsonKey: "frontUrl", required: true },
-    { field: "insideLeft", filename: "inside_left.webp", jsonKey: "insideLeftUrl", required: false },
-    { field: "insideRight", filename: "inside_right.webp", jsonKey: "insideRightUrl", required: false },
-    { field: "back", filename: "back.webp", jsonKey: "backUrl", required: false }
-  ];
-
+  const hasBookletPages = Boolean(formData.get("page_0"));
   const preparedParts = [];
   let totalBytes = 0;
-  for (const item of pageEntries) {
-    const part = formData.get(item.field);
-    if (!part || typeof part.arrayBuffer !== "function") {
-      if (item.required) {
-        return jsonResponse({ ok: false, error: `missing_${item.field}` }, 400);
+
+  if (hasBookletPages) {
+    const maxBookletPages = 15;
+    for (let i = 0; i < maxBookletPages; i++) {
+      const field = `page_${i}`;
+      const part = formData.get(field);
+      if (!part || typeof part.arrayBuffer !== "function") {
+        if (i === 0) {
+          return jsonResponse({ ok: false, error: "missing_page_0" }, 400);
+        }
+        break;
       }
-      continue;
+      const bytes = await part.arrayBuffer();
+      if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
+        return jsonResponse({ ok: false, error: `invalid_size_${field}` }, 400);
+      }
+      const mime = (part.type || "image/webp").startsWith("image/") ? part.type : "image/webp";
+      totalBytes += bytes.byteLength;
+      preparedParts.push({ field, filename: `page_${i}.webp`, isBookletPage: true, bytes, mime });
     }
-    const bytes = await part.arrayBuffer();
-    if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
-      return jsonResponse({ ok: false, error: `invalid_size_${item.field}` }, 400);
+  } else {
+    const pageEntries = [
+      { field: "front", filename: "front.webp", jsonKey: "frontUrl", required: true },
+      { field: "insideLeft", filename: "inside_left.webp", jsonKey: "insideLeftUrl", required: false },
+      { field: "insideRight", filename: "inside_right.webp", jsonKey: "insideRightUrl", required: false },
+      { field: "back", filename: "back.webp", jsonKey: "backUrl", required: false }
+    ];
+
+    for (const item of pageEntries) {
+      const part = formData.get(item.field);
+      if (!part || typeof part.arrayBuffer !== "function") {
+        if (item.required) {
+          return jsonResponse({ ok: false, error: `missing_${item.field}` }, 400);
+        }
+        continue;
+      }
+      const bytes = await part.arrayBuffer();
+      if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) {
+        return jsonResponse({ ok: false, error: `invalid_size_${item.field}` }, 400);
+      }
+      const mime = (part.type || "image/webp").startsWith("image/") ? part.type : "image/webp";
+      totalBytes += bytes.byteLength;
+      preparedParts.push({ ...item, isBookletPage: false, bytes, mime });
     }
-    const mime = (part.type || "image/webp").startsWith("image/") ? part.type : "image/webp";
-    totalBytes += bytes.byteLength;
-    preparedParts.push({ ...item, bytes, mime });
   }
 
   const cardId = generateCardId(10);
@@ -617,11 +666,14 @@ async function handleEcardUpload(request, env) {
   const cardPayload = {
     id: cardId,
     title: cardTitle,
-    subtitle: String(formData.get("subtitle") || "Online Foldable Card").trim().slice(0, 120),
+    subtitle: String(formData.get("subtitle") || (hasBookletPages ? "Online Invitation" : "Online Foldable Card")).trim().slice(0, 120),
     createdAt,
     expiresAt,
     expiresDays
   };
+  if (hasBookletPages) {
+    cardPayload.pages = [];
+  }
 
   try {
     for (const part of preparedParts) {
@@ -633,7 +685,15 @@ async function handleEcardUpload(request, env) {
         part.bytes,
         part.mime
       );
-      cardPayload[part.jsonKey] = `${publicBase}/${part.filename}`;
+      const fileUrl = `${publicBase}/${part.filename}`;
+      if (part.isBookletPage) {
+        cardPayload.pages.push(fileUrl);
+        if (!cardPayload.frontUrl) {
+          cardPayload.frontUrl = fileUrl;
+        }
+      } else {
+        cardPayload[part.jsonKey] = fileUrl;
+      }
     }
 
     await uploadToSupabaseStorage(

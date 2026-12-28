@@ -80,6 +80,7 @@ Open `public/catalog/` and pick the `.json` file where your card should appear:
 | **Home -> Trending Now** & **Trending Tab** | `trending.json` |
 | **Birthday** *(category tile)* | `birthday_card.json` (or `birthday_main.json` / `kids_birthday_card.json` / `birthday_invites.json`) |
 | **Folded Birthday Cards (4-page)** | `folded_birthday_card.json` |
+| **Wedding Suites (Multi-Page)** | `wedding_suites.json` *(auto-appears in both **Wedding** & **Trending Now**)* |
 | **Wedding** *(category tile)* | `wedding_card.json` *(or `wedding_main.json` for main Wedding hub)* |
 | **Engagement** / **Anniversary** / **Party** | `engagement_card.json` / `anniversary_card.json` / `party_card.json` |
 | **Baby Shower** / **Gender Reveal** / **Birth** | `babyshower_card.json` / `gender_reveal.json` / `birth_card.json` *(or `baby_main.json`)* |
@@ -219,6 +220,58 @@ Add `"photoFrame"` if the card has a slot where users insert their own photo:
 - `"shape"` options: `"rect"`, `"circle"`, or `"round_rect"` (with `"cornerRadiusDp"`, e.g. `16`).
 - `"behindOverlay": true` puts the user photo behind a transparent frame cutout inside `_back.webp`.
 
+### Copy-Paste Template D: Multi-Page Proper Invite (`pages[]`, 4–15 Pages)
+
+Use `"pages": [ ... ]` when adding a multi-page invitation suite (put wedding suites in `wedding_suites.json` — they automatically appear in both **Wedding** and **Trending Now**). Each page has its own artwork (`backPath`), optional `photoFrame`, and editable `textFields`:
+
+```json
+{
+  "id": "wedding_invite_suite_1",
+  "title": "Royal Maroon Wedding Invite",
+  "category": "wedding_suites",
+  "subCategory": "Wedding Invite",
+  "tags": ["wedding", "invite", "maroon", "gold", "suite"],
+  "isTrending": true,
+  "isPremium": false,
+  "isFolded": true,
+  "previewPath": "/cards/wedding_suite_1_p1_preview.webp",
+  "backPath": "/cards/wedding_suite_1_p1_back.webp",
+  "width": 1440,
+  "height": 2011,
+  "defaultTextColor": "#4A2C2A",
+  "pages": [
+    {
+      "title": "Cover",
+      "previewPath": "/cards/wedding_suite_1_p1_preview.webp",
+      "backPath": "/cards/wedding_suite_1_p1_back.webp",
+      "defaultTextColor": "#D4AF37",
+      "textFields": [
+        { "key": "couple", "text": "Noor Fatima & Zohaib", "xRatio": 0.5, "yRatio": 0.22, "fontSizeSp": 28, "fontName": "Great Vibes Regular.ttf", "color": "#D4AF37" }
+      ]
+    },
+    {
+      "title": "Details",
+      "backPath": "/cards/wedding_suite_1_p2_back.webp",
+      "defaultTextColor": "#4A2C2A",
+      "textFields": [
+        { "key": "invite", "text": "Together with their families\nrequest the honor of your presence", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 15, "fontName": "Alegreya Regular.ttf", "color": "#4A2C2A" }
+      ]
+    },
+    {
+      "title": "Schedule",
+      "backPath": "/cards/wedding_suite_1_p3_back.webp",
+      "textFields": []
+    },
+    {
+      "title": "Venue & RSVP",
+      "backPath": "/cards/wedding_suite_1_p4_back.webp",
+      "textFields": []
+    }
+  ]
+}
+```
+> You can add **4 up to 15 pages** inside `"pages": [ ... ]`. Each page opens in the multi-page editor, exports to PDF/PNG, and flips page-by-page in the Blogger eCard viewer!
+
 ---
 
 ## Understanding Card Fields (Plain-English Cheat Sheet)
@@ -320,89 +373,25 @@ git push origin main
 2. Go to `public/catalog/<file>.json` -> **Pencil icon** -> paste card JSON & bump `"version"` -> **Commit changes** to `main`.
 
 ### Verify Auto-Deploy:
-Open `https://github.com/redixcloudflare-svg/cloudflare_bacend/actions` (**Deploy Cloudflare Worker**) and wait ~1 minute until the green checkmark appears.
+Open `https://github.com/redixcloudflare-svg/cloudflare_bacend/actions` (**Deploy Cloudflare Worker**) and wait ~1 minute until the green checkmark appears. Your new cards are now **LIVE** in the app!
 
 ---
 
-## Step 6: Refresh App Cache Immediately via Firebase Remote Config (`cloud_catalog_version`)
+## Bonus: How to Launch a Brand-New Seasonal Category (Without App Update!)
 
-By default, the Android app caches cloud card lists & stickers locally (`24 hours` if unversioned, or up to `7 days` when versioned) so users do not waste data re-downloading the same list.
+Want to show a temporary category on Home -> **Popular Categories** (like *Christmas*, *Eid*, *Halloween*, *Baptism*)?
 
-**Do this right after GitHub Actions finishes deploying so users see your new cards/stickers immediately:**
-1. Open **Firebase Console -> Remote Config**.
-2. Find the parameter **`cloud_catalog_version`** (integer).
-3. Click **Edit** and increase the number by **+1** *(for example `1` -> `2`, or `2` -> `3`)*.
-4. Click **Save** and then **Publish changes**.
-5. Next time any user opens the app, their cache clears automatically and fetches your new cards immediately!
-
-> **Important:** Updating `"version"` inside `.json` updates the catalog file metadata; bumping **`cloud_catalog_version`** in Firebase Remote Config forces existing users' apps to clear their local cache immediately.
-
----
-
-## Step 7: Manage Home Categories & Seasonal Categories via Firebase Remote Config (`popular_categories_config`)
-
-Home -> **Popular Categories** can be reordered, renamed, hidden, or extended with seasonal categories (like *Christmas*, *Baptism*, *Eid*) anytime from Firebase Remote Config **without releasing an app update**.
-
-### Built-in Category IDs Already Supported
-Use any of these `id` values in `popular_categories_config` to keep, reorder, rename, or hide built-in categories:
-- `"upload"` (Upload Your Own — recommended to keep `order: 1`)
-- `"birthday"`
-- `"wedding"`
-- `"engagement"`
-- `"party"`
-- `"baby_shower"`
-- `"birth"`
-- `"kids_birthday"`
-- `"anniversary"`
-- `"new_house"`
-
-### Option A: Launch a Seasonal / New Cloud Category (Example: Christmas / Eid)
-1. **Upload the banner image** (`480 x 544 px`, `.webp`) to `public/categories/` (for example `public/categories/christmas_bg.webp` or `eid_bg.webp`).
-2. **Add cards inside** `public/catalog/<slug>.json` (for example `christmas_card.json` or `eid_card.json`, lowercase with underscores only) and push to `main`.
-3. **Update `popular_categories_config` in Firebase Remote Config** (valid JSON array — test on [jsonlint.com](https://jsonlint.com/) before publishing!):
-
-```json
-[
-  { "id": "upload", "enabled": true, "order": 1 },
-  {
-    "id": "christmas",
-    "title": "Christmas",
-    "subtitle": "Invitation",
-    "titleI18n": { "en": "Christmas", "es": "Navidad" },
-    "subtitleI18n": { "en": "Invitation", "es": "Invitaci\u00f3n" },
-    "cardType": "christmas_card",
-    "bgUrl": "/categories/christmas_bg.webp",
-    "textColor": "#FFFFFF",
-    "isCloudOnly": true,
-    "enabled": true,
-    "order": 2
-  },
-  { "id": "birthday", "enabled": true, "order": 3 },
-  { "id": "wedding", "enabled": true, "order": 4 },
-  { "id": "engagement", "enabled": true, "order": 5 },
-  { "id": "party", "enabled": true, "order": 6 },
-  { "id": "baby_shower", "enabled": true, "order": 7 },
-  { "id": "birth", "enabled": true, "order": 8 },
-  { "id": "kids_birthday", "enabled": true, "order": 9 },
-  { "id": "anniversary", "enabled": true, "order": 10 },
-  { "id": "new_house", "enabled": true, "order": 11 }
-]
-```
-
-### Remote Config Category Fields Cheat Sheet
-| Field | Meaning |
-|---|---|
-| `id` | Built-in id (e.g., `"birthday"`) or unique seasonal slug (e.g., `"christmas"`, `"eid"`). |
-| `enabled` | `true` to show on Home, `false` to hide immediately (e.g., after a holiday ends!). |
-| `order` | Display order (`1`, `2`, `3`...). Lowest number appears first. |
-| `title`, `subtitle` | Display lines on the Home category tile. |
-| `titleI18n`, `subtitleI18n` | Optional language translations (`"en"`, `"ar"`, `"es"`, `"fr"`, `"de"`, `"hi"`, `"ur"`, etc.). |
-| `cardType` | Must match your `public/catalog/<cardType>.json` filename (without `.json`, e.g., `"christmas_card"`). |
-| `bgUrl` | Path starting with `/categories/...` (e.g., `"/categories/christmas_bg.webp"`) or full `https://...` URL. |
-| `textColor` | Hex text color on top of the banner (e.g., `"#FFFFFF"` or `"#111827"`). |
-| `isCloudOnly` | Set `true` for seasonal / cloud-only categories. |
-
-4. Click **Publish changes** in Firebase Console -> **Remote Config**.
+1. **Upload the category banner image** (`480 x 544 px`, `.webp`) to `public/categories/eid_bg.webp`.
+2. **Create a new catalog file** `public/catalog/eid_card.json` (lowercase, underscores only) with `"version": 1` and `"cards": [...]`, then commit & push to `main`.
+3. **Turn it ON in Firebase Remote Config:**
+   - Open Firebase Console -> **Remote Config** -> edit parameter `popular_categories_config`.
+   - Add an item to the JSON array with:
+     - `"cardType": "eid_card"` *(matches `eid_card.json`)*
+     - `"isCloudOnly": true`
+     - `"bgUrl": "/categories/eid_bg.webp"`
+     - `"enabled": true`, `"order": 2`
+     - Optional localized titles (`"titleI18n": { "en": "Eid", "ar": "عيد" }`)
+   - Publish Firebase Remote Config changes!
 
 ---
 
@@ -412,10 +401,9 @@ Use any of these `id` values in `popular_categories_config` to keep, reorder, re
 - [ ] Every card `id` is unique inside the JSON file.
 - [ ] `"previewPath"` and `"backPath"` start with `/cards/` and match the uploaded filenames 100%.
 - [ ] Valid JSON check passed (no missing quotes, no trailing `,` after the last item in `[...]` or `{...}`).
-- [ ] `"version"` number inside the `.json` file was increased by `+1`.
+- [ ] `"version"` number was increased by `+1`.
 - [ ] All `fontName` values match the exact list above (including `.ttf`).
-- [ ] After pushing to `main`, GitHub **Actions -> Deploy Cloudflare Worker** shows a green checkmark.
-- [ ] Bumped **`cloud_catalog_version`** (`+1`) in **Firebase Remote Config** and published changes so apps refresh immediately.
+- [ ] After committing to `main`, GitHub **Actions -> Deploy Cloudflare Worker** shows a green checkmark.
 
 ---
 
@@ -424,5 +412,4 @@ Use any of these `id` values in `popular_categories_config` to keep, reorder, re
 - **GitHub Actions deploy failed (red X):** Usually a syntax typo (extra comma or missing quote) inside a `public/catalog/*.json` file. Check the error log in GitHub **Actions**, fix the JSON using [jsonlint.com](https://jsonlint.com/), and commit again.
 - **Card shows blank image in app:** Check that `"previewPath"` / `"backPath"` spelling matches the `.webp` filename in `public/cards/` (case-sensitive!).
 - **Wrong font appears in editor:** Check `"fontName"` spelling against the exact list above (e.g., `Marko One regular.ttf` has lowercase `regular`).
-- **New cards or stickers not appearing yet:** Make sure GitHub Actions succeeded, `"version"` inside `.json` was bumped, **and** **`cloud_catalog_version`** was increased by `+1` and published in Firebase Remote Config.
-- **Seasonal category not showing or wrong cards open:** Check `popular_categories_config` is valid JSON, `"enabled": true`, `"cardType"` matches `public/catalog/<cardType>.json`, and `"bgUrl"` matches the file in `public/categories/`.
+- **New cards not appearing yet:** Make sure you increased `"version"` in the `.json` file and waited ~1 minute for GitHub Actions to finish deploying.
