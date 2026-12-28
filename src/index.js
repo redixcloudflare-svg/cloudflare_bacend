@@ -673,6 +673,70 @@ async function handleEcardUpload(request, env) {
   };
   if (hasBookletPages) {
     cardPayload.pages = [];
+    const rawActions = formData.get("pageActions");
+    if (typeof rawActions === "string" && rawActions.trim().length > 0 && rawActions.length <= 32768) {
+      try {
+        const parsed = JSON.parse(rawActions);
+        if (Array.isArray(parsed)) {
+          const clampRatio = (val, fallback) => {
+            const num = Number(val);
+            return Number.isFinite(num) ? Math.min(1, Math.max(0, num)) : fallback;
+          };
+          cardPayload.pageActions = parsed
+            .slice(0, 15)
+            .filter((item) => item && Number.isInteger(item.pageIndex) && item.pageIndex >= 0 && item.pageIndex < 15)
+            .map((item) => ({
+              pageIndex: item.pageIndex,
+              eventTitle: String(item.eventTitle || "").trim().slice(0, 80),
+              eventDate: String(item.eventDate || "").trim().slice(0, 32),
+              eventTime: String(item.eventTime || "").trim().slice(0, 16),
+              mapUrl: String(item.mapUrl || "").trim().slice(0, 500),
+              mapXRatio: clampRatio(item.mapXRatio, 0.5),
+              mapYRatio: clampRatio(item.mapYRatio, 0.843),
+              mapWidthRatio: clampRatio(item.mapWidthRatio, 0.42),
+              mapHeightRatio: clampRatio(item.mapHeightRatio, 0.055),
+              calendarXRatio: clampRatio(item.calendarXRatio, 0.5),
+              calendarYRatio: clampRatio(item.calendarYRatio, 0.905),
+              calendarWidthRatio: clampRatio(item.calendarWidthRatio, 0.42),
+              calendarHeightRatio: clampRatio(item.calendarHeightRatio, 0.055)
+            }));
+        }
+      } catch {
+        // Ignore malformed optional pageActions metadata
+      }
+    }
+    const rawCountdowns = formData.get("pageCountdowns");
+    if (typeof rawCountdowns === "string" && rawCountdowns.trim().length > 0 && rawCountdowns.length <= 16384) {
+      try {
+        const parsedCd = JSON.parse(rawCountdowns);
+        if (Array.isArray(parsedCd)) {
+          const clampRatio = (val, fallback) => {
+            const num = Number(val);
+            return Number.isFinite(num) ? Math.min(1, Math.max(0, num)) : fallback;
+          };
+          cardPayload.pageCountdowns = parsedCd
+            .slice(0, 5)
+            .filter((item) => item && Number.isInteger(item.pageIndex) && item.pageIndex >= 0 && item.pageIndex < 15 && Array.isArray(item.slots))
+            .map((item) => ({
+              pageIndex: item.pageIndex,
+              targetDate: String(item.targetDate || "2027-07-04").trim().slice(0, 32),
+              targetTime: String(item.targetTime || "18:00").trim().slice(0, 16),
+              slots: item.slots.slice(0, 8).map((slot) => ({
+                key: String(slot?.key || "").trim().slice(0, 32),
+                xRatio: clampRatio(slot?.xRatio, 0.5),
+                yRatio: clampRatio(slot?.yRatio, 0.5),
+                fontSizeRatio: clampRatio(slot?.fontSizeRatio, 0.045),
+                colorHex: /^#[0-9a-fA-F]{6}$/.test(String(slot?.colorHex || "").trim())
+                  ? String(slot.colorHex).trim()
+                  : "#FFFFFF",
+                fontName: String(slot?.fontName || "Great Vibes Regular.ttf").trim().slice(0, 64)
+              }))
+            }));
+        }
+      } catch {
+        // Ignore malformed optional pageCountdowns metadata
+      }
+    }
   }
 
   try {
@@ -726,7 +790,11 @@ async function handleEcardUpload(request, env) {
     await deleteCardIdsFromD1AndStorage(env, cardsToReplace);
   }
 
-  const viewerBase = (env.ECARD_VIEWER_BASE_URL || "").trim();
+  const viewerBase = (
+    (hasBookletPages ? env.SUITE_VIEWER_BASE_URL : "") ||
+    env.ECARD_VIEWER_BASE_URL ||
+    ""
+  ).trim();
   const viewerUrl = viewerBase
     ? `${viewerBase}${viewerBase.includes("?") ? "&" : "?"}id=${cardId}`
     : null;

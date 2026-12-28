@@ -73,8 +73,8 @@
             {
               "xRatio": 0.498,
               "yRatio": 0.251,
-              "widthRatio": 0.360,
-              "heightRatio": 0.255,
+              "widthRatio": 0.370,
+              "heightRatio": 0.260,
               "shape": "round_rect",
               "cornerRadiusDp": 6,
               "placeholderLabel": "Groom Photo"
@@ -82,8 +82,8 @@
             {
               "xRatio": 0.500,
               "yRatio": 0.748,
-              "widthRatio": 0.362,
-              "heightRatio": 0.258,
+              "widthRatio": 0.370,
+              "heightRatio": 0.260,
               "shape": "round_rect",
               "cornerRadiusDp": 6,
               "placeholderLabel": "Bride Photo"
@@ -99,6 +99,10 @@
           "previewPath": "/cards/weddingsuite/page_5.webp",
           "backPath": "/cards/weddingsuite/page_5.webp",
           "defaultTextColor": "#FFFFFF",
+          "countdown": {
+            "defaultTargetDate": "2027-07-04",
+            "defaultTargetTime": "18:00"
+          },
           "textFields": [
             { "key": "wedding_date", "text": "Until 4 July 2027", "xRatio": 0.5, "yRatio": 0.265, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#B48A4E" },
             { "key": "cd_days", "text": "188 days", "xRatio": 0.286, "yRatio": 0.472, "fontSizeSp": 16, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
@@ -155,6 +159,20 @@
           "previewPath": "/cards/weddingsuite/page_8.webp",
           "backPath": "/cards/weddingsuite/page_8.webp",
           "defaultTextColor": "#FFFFFF",
+          "interactive": {
+            "defaultEventTitle": "Dholki",
+            "defaultEventDate": "2027-07-04",
+            "defaultEventTime": "18:00",
+            "defaultLocation": "Royal Rose Garden",
+            "mapXRatio": 0.5,
+            "mapYRatio": 0.843,
+            "mapWidthRatio": 0.42,
+            "mapHeightRatio": 0.055,
+            "calendarXRatio": 0.5,
+            "calendarYRatio": 0.905,
+            "calendarWidthRatio": 0.42,
+            "calendarHeightRatio": 0.055
+          },
           "textFields": [
             { "key": "event_title", "text": "Dholki", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
             { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
@@ -168,6 +186,20 @@
           "previewPath": "/cards/weddingsuite/page_9.webp",
           "backPath": "/cards/weddingsuite/page_9.webp",
           "defaultTextColor": "#FFFFFF",
+          "interactive": {
+            "defaultEventTitle": "Mehndi",
+            "defaultEventDate": "2027-07-07",
+            "defaultEventTime": "19:00",
+            "defaultLocation": "Emerald Pavilion",
+            "mapXRatio": 0.5,
+            "mapYRatio": 0.843,
+            "mapWidthRatio": 0.42,
+            "mapHeightRatio": 0.055,
+            "calendarXRatio": 0.5,
+            "calendarYRatio": 0.905,
+            "calendarWidthRatio": 0.42,
+            "calendarHeightRatio": 0.055
+          },
           "textFields": [
             { "key": "event_title", "text": "Mehndi", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
             { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
@@ -181,6 +213,20 @@
           "previewPath": "/cards/weddingsuite/page_10.webp",
           "backPath": "/cards/weddingsuite/page_10.webp",
           "defaultTextColor": "#FFFFFF",
+          "interactive": {
+            "defaultEventTitle": "Nikkah",
+            "defaultEventDate": "2027-07-09",
+            "defaultEventTime": "16:00",
+            "defaultLocation": "Grand Crescent Hall",
+            "mapXRatio": 0.5,
+            "mapYRatio": 0.843,
+            "mapWidthRatio": 0.42,
+            "mapHeightRatio": 0.055,
+            "calendarXRatio": 0.5,
+            "calendarYRatio": 0.905,
+            "calendarWidthRatio": 0.42,
+            "calendarHeightRatio": 0.055
+          },
           "textFields": [
             { "key": "event_title", "text": "Nikkah", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
             { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
@@ -194,6 +240,20 @@
           "previewPath": "/cards/weddingsuite/page_11.webp",
           "backPath": "/cards/weddingsuite/page_11.webp",
           "defaultTextColor": "#FFFFFF",
+          "interactive": {
+            "defaultEventTitle": "Barat",
+            "defaultEventDate": "2027-07-11",
+            "defaultEventTime": "19:30",
+            "defaultLocation": "Sapphire Ballroom",
+            "mapXRatio": 0.5,
+            "mapYRatio": 0.843,
+            "mapWidthRatio": 0.42,
+            "mapHeightRatio": 0.055,
+            "calendarXRatio": 0.5,
+            "calendarYRatio": 0.905,
+            "calendarWidthRatio": 0.42,
+            "calendarHeightRatio": 0.055
+          },
           "textFields": [
             { "key": "event_title", "text": "Barat", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
             { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
@@ -207,6 +267,20 @@
           "previewPath": "/cards/weddingsuite/page_12.webp",
           "backPath": "/cards/weddingsuite/page_12.webp",
           "defaultTextColor": "#FFFFFF",
+          "interactive": {
+            "defaultEventTitle": "Walima",
+            "defaultEventDate": "2027-07-14",
+            "defaultEventTime": "19:30",
+            "defaultLocation": "Pearl Courtyard Terrace",
+            "mapXRatio": 0.5,
+            "mapYRatio": 0.843,
+            "mapWidthRatio": 0.42,
+            "mapHeightRatio": 0.055,
+            "calendarXRatio": 0.5,
+            "calendarYRatio": 0.905,
+            "calendarWidthRatio": 0.42,
+            "calendarHeightRatio": 0.055
+          },
           "textFields": [
             { "key": "event_title", "text": "Walima", "xRatio": 0.5, "yRatio": 0.548, "fontSizeSp": 26, "fontName": "Great Vibes Regular.ttf", "color": "#FFFFFF" },
             { "key": "invited_badge", "text": "You are invited", "xRatio": 0.5, "yRatio": 0.623, "fontSizeSp": 12, "fontName": "Montserrat Medium.ttf", "color": "#FFFFFF" },
@@ -235,8 +309,8 @@
           "backPath": "/cards/weddingsuite/page_14.webp",
           "defaultTextColor": "#4A2C2A",
           "textFields": [
-            { "key": "closing_line", "text": "We cannot wait to see you there", "xRatio": 0.5, "yRatio": 0.355, "fontSizeSp": 13, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
-            { "key": "closing_couple", "text": "Irfan &\nJameela", "xRatio": 0.5, "yRatio": 0.525, "fontSizeSp": 30, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" },
+            { "key": "closing_line", "text": "We cannot wait to see you there", "xRatio": 0.5, "yRatio": 0.355, "fontSizeSp": 24, "fontName": "Inter Regular.ttf", "color": "#4A2C2A" },
+            { "key": "closing_couple", "text": "Irfan &\nJameela", "xRatio": 0.5, "yRatio": 0.525, "fontSizeSp": 60, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" },
             { "key": "brand_love", "text": "Love", "xRatio": 0.52, "yRatio": 0.752, "fontSizeSp": 13, "fontName": "Great Vibes Regular.ttf", "color": "#5D1F25" }
           ]
         }

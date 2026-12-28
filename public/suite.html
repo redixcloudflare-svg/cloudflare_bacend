@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Invitation Maker eCard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #ffffff;
+      height: 100%;
+    }
+
+    #im-ecard-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #ffffff;
+      color: #111827;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      --im-stage-bg: #cad5fa;
+      --im-primary: #4f46e5;
+      --im-card-aspect: 1.525;
+      --im-card-w: min(44vw, 430px, calc((100dvh - 140px) / var(--im-card-aspect)));
+      --im-card-h: calc(var(--im-card-w) * var(--im-card-aspect));
+      --im-env-w: min(82vw, 370px);
+      --im-env-h: calc(var(--im-env-w) * 0.68);
+    }
+
+    @media (max-width: 640px) {
+      #im-ecard-root {
+        --im-card-w: min(86vw, calc((100dvh - 145px) / var(--im-card-aspect)));
+        --im-card-h: calc(var(--im-card-w) * var(--im-card-aspect));
+        --im-env-w: min(88vw, 344px);
+        --im-env-h: calc(var(--im-env-w) * 0.68);
+      }
+    }
+
+    #im-ecard-root * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #im-ecard-root img {
+      max-width: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    #im-ecard-root svg {
+      max-width: none;
+      display: block;
+    }
+
+    #im-ecard-root button {
+      font-family: inherit;
+      margin: 0;
+      line-height: 1.2;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .im-header {
+      min-height: 58px;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid #eef0f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .im-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .im-brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .im-expiry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .im-expiry-badge.is-hidden {
+      display: none;
+    }
+
+    .im-stage {
+      background: radial-gradient(circle at 50% 35%, #dce4ff 0%, var(--im-stage-bg) 72%);
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .im-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 45;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .im-stage:not(.is-loading) .im-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .im-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 3px solid rgba(79, 70, 229, 0.2);
+      border-top-color: #4f46e5;
+      animation: imSpin 0.8s linear infinite;
+    }
+
+    @keyframes imSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .im-scene {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      height: var(--im-card-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2600px;
+      cursor: grab;
+    }
+
+    .im-scene:active {
+      cursor: grabbing;
+    }
+
+    .im-stage.is-loading .im-scene,
+    .im-stage.is-loading .im-controls {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .im-env-layer {
+      position: absolute;
+      width: var(--im-env-w);
+      height: var(--im-env-h);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -42%) translateY(36px);
+      opacity: 0;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .im-stage.env-ready .im-env-layer {
+      transform: translate(-50%, -42%) translateY(0px);
+      opacity: 1;
+    }
+
+    .im-stage.env-rising .im-env-layer {
+      transform: translate(-50%, -12%);
+      opacity: 1;
+    }
+
+    .im-stage.env-opened .im-env-layer {
+      transform: translate(-50%, 16%);
+      opacity: 0;
+    }
+
+    .im-env-back-layer {
+      z-index: 6;
+      background: linear-gradient(180deg, #ece8df 0%, #f8f6f1 100%);
+      border-radius: 10px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      overflow: hidden;
+    }
+
+    .im-env-inner-liner {
+      position: absolute;
+      inset: 6px 6px 46%;
+      background: linear-gradient(180deg, #e2ddd0 0%, #f3efe6 100%);
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    .im-env-pocket-layer {
+      z-index: 18;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .im-env-pocket-layer svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .im-env-flap-layer {
+      z-index: 24;
+      pointer-events: none;
+      perspective: 1400px;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, z-index 0s linear 0.28s;
+    }
+
+    .im-stage.flap-open .im-env-flap-layer {
+      z-index: 7;
+    }
+
+    .im-env-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: calc(var(--im-env-h) * 0.57);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.6s cubic-bezier(0.32, 0.04, 0.25, 1), filter 0.3s ease;
+      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.14));
+    }
+
+    .im-env-flap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .im-stage.flap-open .im-env-flap {
+      transform: rotateX(176deg);
+      filter: drop-shadow(0 -2px 4px rgba(15, 23, 42, 0.08));
+    }
+
+    .im-wax-seal-layer {
+      z-index: 26;
+      pointer-events: none;
+    }
+
+    .im-wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      width: 80px;
+      height: 80px;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.36s ease;
+    }
+
+    .im-wax-seal svg {
+      width: 80px;
+      height: 80px;
+      filter: drop-shadow(0 8px 14px rgba(107, 15, 43, 0.35));
+    }
+
+    .im-wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 999px;
+      border: 2px solid rgba(190, 18, 60, 0.4);
+      animation: imSealPulse 1.8s ease-out infinite;
+    }
+
+    @keyframes imSealPulse {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.24);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.24);
+        opacity: 0;
+      }
+    }
+
+    .im-wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .im-stage.seal-broken .im-wax-seal {
+      transform: translate(-50%, -74%) scale(1.25) rotate(-14deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .im-stage.seal-broken .im-wax-seal::before {
+      animation: none;
+      opacity: 0;
+    }
+
+    .im-elevator {
+      position: relative;
+      z-index: 12;
+      width: var(--im-card-w);
+      height: var(--im-card-h);
+      transform: translateY(115px);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.78s cubic-bezier(0.2, 0.95, 0.3, 1),
+        opacity 0.28s ease;
+    }
+
+    .im-stage.card-emerging .im-elevator {
+      opacity: 1;
+      z-index: 12;
+      transform: translateY(-130px);
+    }
+
+    .im-stage.card-front-stage .im-elevator {
+      opacity: 1;
+      z-index: 30;
+      transform: translateY(-6px);
+      pointer-events: auto;
+    }
+
+    .im-stage.env-opened .im-elevator {
+      opacity: 1;
+      z-index: 30;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .im-rig {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.32s cubic-bezier(0.22, 0.85, 0.3, 1);
+      will-change: transform;
+    }
+
+    .im-stage.env-opened.step-0 .im-rig {
+      transform: none;
+    }
+
+    .im-stage.step-1 .im-rig {
+      transform: translateX(calc(var(--im-card-w) * 0.56)) rotateY(6deg);
+    }
+
+    .im-stage.step-2 .im-rig {
+      transform: translateX(calc(var(--im-card-w) * 0.44)) rotateY(-6deg);
+    }
+
+    .im-stage.step-3 .im-rig {
+      transform: translateX(0px) rotateY(-180deg);
+    }
+
+    @media (max-width: 640px) {
+      .im-stage.step-1 .im-rig {
+        transform: translateX(calc(var(--im-card-w) * 0.98)) rotateY(0deg);
+      }
+
+      .im-stage.step-2 .im-rig {
+        transform: translateX(0px) rotateY(0deg);
+      }
+
+      .im-stage.step-3 .im-rig {
+        transform: translateX(0px) rotateY(-180deg);
+      }
+    }
+
+    .im-leaf-r,
+    .im-leaf-l {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      border-radius: 12px;
+    }
+
+    .im-leaf-l {
+      transform-origin: left center;
+      transition: transform 1.32s cubic-bezier(0.22, 0.85, 0.3, 1);
+      will-change: transform;
+      z-index: 5;
+    }
+
+    .im-stage.step-1 .im-leaf-l {
+      transform: rotateY(-174deg);
+    }
+
+    .im-stage.step-2 .im-leaf-l {
+      transform: rotateY(-172deg);
+    }
+
+    .im-stage.step-3 .im-leaf-l {
+      transform: rotateY(0deg);
+    }
+
+    .im-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.2), 0 6px 14px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      transition: box-shadow 0.45s ease;
+    }
+
+    .im-face-in-l::after,
+    .im-face-in-r::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      pointer-events: none;
+    }
+
+    .im-face-in-l::after {
+      right: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.12) 100%);
+    }
+
+    .im-face-in-r::after {
+      left: 0;
+      background: linear-gradient(270deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.14) 100%);
+    }
+
+    .im-face-front {
+      transform: translateZ(1px);
+    }
+
+    .im-stage.env-opened.step-0 .im-face-front {
+      transform: none;
+    }
+
+    .im-face-front img,
+    .im-face-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+
+    .im-face-in-l {
+      transform: rotateY(180deg) translateZ(1px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .im-face-in-r {
+      transform: translateZ(0px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .im-face-back {
+      transform: rotateY(180deg) translateZ(2px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .im-booklet {
+      display: none;
+      position: absolute;
+      inset: 0;
+      perspective: 2600px;
+      transform-style: preserve-3d;
+    }
+
+    .im-stage.is-booklet.env-opened .im-leaf-r,
+    .im-stage.is-booklet.env-opened .im-leaf-l {
+      display: none;
+    }
+
+    .im-stage.is-booklet.env-opened .im-booklet {
+      display: block;
+    }
+
+    .im-booklet-base,
+    .im-booklet-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.2), 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .im-booklet-sheet {
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      transition: transform 1.05s cubic-bezier(0.22, 0.85, 0.3, 1), opacity 0.2s ease;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+      z-index: 6;
+    }
+
+    .im-booklet-sheet.is-turning {
+      transform: rotateY(-172deg);
+    }
+
+    .im-booklet-base img,
+    .im-booklet-sheet img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+
+    .im-hotspot-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .im-hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .im-hotspot-btn:hover,
+    .im-hotspot-btn:active {
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 2px rgba(216, 174, 104, 0.65);
+    }
+
+    .im-countdown-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .im-cd-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      line-height: 1.15;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .im-swipe-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 36;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .im-stage.env-opened:not(.interacted) .im-swipe-hint {
+      opacity: 1;
+    }
+
+    .im-hand-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      animation: imHandSwipe 1.4s ease-in-out infinite;
+    }
+
+    @keyframes imHandSwipe {
+      0%, 100% {
+        transform: translateX(4px) rotate(-6deg);
+      }
+      50% {
+        transform: translateX(-6px) rotate(6deg);
+      }
+    }
+
+    .im-controls {
+      margin-top: 10px;
+      min-height: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .im-controls strong {
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .im-footer {
+      background: #f8fafc;
+      border-top: 1px solid #eef0f6;
+      padding: 8px 16px;
+      text-align: center;
+      color: #64748b;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="im-ecard-root">
+    <header class="im-header">
+      <div class="im-brand">
+        <div class="im-brand-badge">IM</div>
+        <span id="imHeaderTitle">Invitation Maker eCard</span>
+      </div>
+      <span class="im-expiry-badge is-hidden" id="imHeaderExpiry"></span>
+    </header>
+
+    <main class="im-stage is-loading" id="imStage">
+      <div class="im-loader" id="imLoader">
+        <div class="im-spinner"></div>
+        <div id="imLoaderText">Preparing your invitation...</div>
+      </div>
+
+      <div class="im-scene" id="imScene">
+        <div class="im-env-layer im-env-back-layer">
+          <div class="im-env-inner-liner"></div>
+        </div>
+
+        <div class="im-elevator">
+          <div class="im-rig">
+            <div class="im-leaf-r">
+              <div class="im-face im-face-in-r" id="imInsideRightFace"></div>
+              <div class="im-face im-face-back" id="imBackFace"></div>
+            </div>
+
+            <div class="im-leaf-l">
+              <div class="im-face im-face-front">
+                <img id="imFrontImg" src="" alt="Card Front Cover" />
+              </div>
+              <div class="im-face im-face-in-l" id="imInsideLeftFace"></div>
+            </div>
+
+            <div class="im-booklet" id="imBooklet">
+              <div class="im-booklet-base">
+                <img id="imBookletUnderImg" src="" alt="Next Invitation Page" />
+              </div>
+              <div class="im-booklet-sheet" id="imBookletSheet">
+                <img id="imBookletTopImg" src="" alt="Current Invitation Page" />
+                <div class="im-countdown-layer" id="imCountdownLayer"></div>
+                <div class="im-hotspot-layer" id="imHotspotLayer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="im-env-layer im-env-pocket-layer">
+          <svg viewBox="0 0 360 245" preserveAspectRatio="none">
+            <path d="M0,0 L180,130 L360,0 L360,245 L0,245 Z" fill="#fbfaf6" stroke="#e2dfd6" stroke-width="1.5" />
+            <path d="M0,245 L145,108 M360,245 L215,108" stroke="#ebe7dc" stroke-width="1.5" fill="none" />
+          </svg>
+        </div>
+
+        <div class="im-env-layer im-env-flap-layer">
+          <div class="im-env-flap">
+            <svg viewBox="0 0 360 140" preserveAspectRatio="none">
+              <path d="M0,0 L360,0 L180,138 Z" fill="#ffffff" stroke="#e2dfd6" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="im-env-layer im-wax-seal-layer">
+          <button class="im-wax-seal" id="imWaxSeal" type="button" aria-label="Tap wax seal to open invitation">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+              <defs>
+                <radialGradient id="imWaxGrad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#f43f5e" />
+                  <stop offset="45%" stop-color="#be123c" />
+                  <stop offset="100%" stop-color="#881337" />
+                </radialGradient>
+                <linearGradient id="imGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M50 4 C59 4, 65 8, 72 11 C79 14, 87 19, 90 27 C93 34, 96 42, 95 50 C96 58, 92 66, 89 73 C86 81, 78 86, 71 89 C64 93, 57 96, 50 95 C42 96, 35 93, 28 89 C20 86, 13 80, 10 73 C7 66, 4 58, 5 50 C4 42, 7 34, 11 27 C14 19, 21 14, 29 11 C36 8, 41 4, 50 4 Z"
+                fill="url(#imWaxGrad)"
+                stroke="#6b0f2b"
+                stroke-width="1.5" />
+              <circle cx="50" cy="50" r="31" fill="none" stroke="url(#imGoldRim)" stroke-width="2.2" opacity="0.92" />
+              <circle cx="50" cy="50" r="27" fill="none" stroke="#9f1239" stroke-width="1.4" />
+              <text x="50" y="57" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#fef3c7" letter-spacing="1">IM</text>
+            </svg>
+          </button>
+        </div>
+
+        <div class="im-swipe-hint" id="imSwipeHint" aria-hidden="true">
+          <svg class="im-hand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-4 0v4"></path>
+            <path d="M14 10V4a2 2 0 0 0-4 0v6"></path>
+            <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
+            <path d="M6 14l-1.6-1.6a2 2 0 0 0-2.8 2.8l4.9 5.3A4 4 0 0 0 9.4 22H15a5 5 0 0 0 5-5v-4a2 2 0 0 0-2-2z"></path>
+          </svg>
+          <span><strong>Swipe</strong> to open</span>
+        </div>
+      </div>
+
+      <div class="im-controls">
+        <div id="imStepText">Tap the wax seal to open your card</div>
+      </div>
+    </main>
+
+    <footer class="im-footer">
+      Created with Invitation Card Maker
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_PUBLIC_BASE = "https://woytswnvwifaexuwvxuv.supabase.co/storage/v1/object/public/ecard-invites";
+
+      const root = document.getElementById("im-ecard-root");
+      const stage = document.getElementById("imStage");
+      const loaderText = document.getElementById("imLoaderText");
+      const scene = document.getElementById("imScene");
+      const waxSeal = document.getElementById("imWaxSeal");
+      const rigEl = stage.querySelector(".im-rig");
+      const leafLEl = stage.querySelector(".im-leaf-l");
+      const bookletSheet = document.getElementById("imBookletSheet");
+      const bookletTopImg = document.getElementById("imBookletTopImg");
+      const bookletUnderImg = document.getElementById("imBookletUnderImg");
+      const hotspotLayer = document.getElementById("imHotspotLayer");
+      const countdownLayer = document.getElementById("imCountdownLayer");
+      const stepText = document.getElementById("imStepText");
+      const headerExpiry = document.getElementById("imHeaderExpiry");
+
+      let state = "loading";
+      let step = 0;
+      let activeCardId = "";
+      let bookletPages = [];
+      let pageActionsByIndex = {};
+      let pageCountdownsByIndex = {};
+      let countdownTimerId = null;
+      let bookletIndex = 0;
+      let bookletBusy = false;
+      let hasInteracted = false;
+      let suppressNextClick = false;
+      let timers = [];
+
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function isBookletMode() {
+        return bookletPages.length > 1;
+      }
+
+      function buildMapUrl(rawQueryOrUrl) {
+        const val = String(rawQueryOrUrl || "").trim();
+        if (!val) return "";
+        if (/^https?:\/\//i.test(val)) return val;
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(val);
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatIcsLocal(dateStr, timeStr, addHours) {
+        const dParts = String(dateStr || "2027-07-04").split("-").map(Number);
+        const tParts = String(timeStr || "18:00").split(":").map(Number);
+        const dt = new Date(
+          dParts[0] || 2027,
+          (dParts[1] || 7) - 1,
+          dParts[2] || 4,
+          (tParts[0] || 18) + (addHours || 0),
+          tParts[1] || 0,
+          0
+        );
+        return (
+          dt.getFullYear() +
+          pad2(dt.getMonth() + 1) +
+          pad2(dt.getDate()) +
+          "T" +
+          pad2(dt.getHours()) +
+          pad2(dt.getMinutes()) +
+          "00"
+        );
+      }
+
+      function downloadCalendarIcs(action) {
+        const summary = (action.eventTitle || "Wedding Celebration").replace(/[\r\n,;]/g, " ");
+        const location = (action.mapUrl || "").replace(/[\r\n,;]/g, " ");
+        const dtStart = formatIcsLocal(action.eventDate, action.eventTime, 0);
+        const dtEnd = formatIcsLocal(action.eventDate, action.eventTime, 3);
+        const uid = (activeCardId || "invite") + "-p" + action.pageIndex + "@invitationmaker";
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Invitation Maker//Suite eCard//EN",
+          "BEGIN:VEVENT",
+          "UID:" + uid,
+          "DTSTART:" + dtStart,
+          "DTEND:" + dtEnd,
+          "SUMMARY:" + summary,
+          location ? "LOCATION:" + location : "",
+          "DESCRIPTION:" + summary + (location ? " at " + location : ""),
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].filter(Boolean).join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = summary.toLowerCase().replace(/[^a-z0-9]+/g, "_") + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function bindHotspotInteraction(btn, handler) {
+        const stopProp = (e) => e.stopPropagation();
+        btn.addEventListener("pointerdown", stopProp);
+        btn.addEventListener("mousedown", stopProp);
+        btn.addEventListener("touchstart", stopProp, { passive: true });
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          handler();
+        });
+      }
+
+      function renderHotspotsForCurrentPage() {
+        if (!hotspotLayer) return;
+        hotspotLayer.innerHTML = "";
+        if (state !== "open" || !isBookletMode() || bookletBusy) return;
+
+        const action = pageActionsByIndex[bookletIndex];
+        if (!action) return;
+
+        const mapUrl = buildMapUrl(action.mapUrl || action.eventTitle);
+        if (mapUrl) {
+          const mapHotspot = document.createElement("button");
+          mapHotspot.type = "button";
+          mapHotspot.className = "im-hotspot-btn";
+          mapHotspot.title = "View On Map";
+          mapHotspot.setAttribute("aria-label", "View On Map");
+          mapHotspot.style.left = ((action.mapXRatio || 0.5) * 100) + "%";
+          mapHotspot.style.top = ((action.mapYRatio || 0.843) * 100) + "%";
+          mapHotspot.style.width = ((action.mapWidthRatio || 0.42) * 100) + "%";
+          mapHotspot.style.height = ((action.mapHeightRatio || 0.055) * 100) + "%";
+          bindHotspotInteraction(mapHotspot, () => {
+            window.open(mapUrl, "_blank", "noopener,noreferrer");
+          });
+          hotspotLayer.appendChild(mapHotspot);
+        }
+
+        const calHotspot = document.createElement("button");
+        calHotspot.type = "button";
+        calHotspot.className = "im-hotspot-btn";
+        calHotspot.title = "Add to Calendar";
+        calHotspot.setAttribute("aria-label", "Add to Calendar");
+        calHotspot.style.left = ((action.calendarXRatio || 0.5) * 100) + "%";
+        calHotspot.style.top = ((action.calendarYRatio || 0.905) * 100) + "%";
+        calHotspot.style.width = ((action.calendarWidthRatio || 0.42) * 100) + "%";
+        calHotspot.style.height = ((action.calendarHeightRatio || 0.055) * 100) + "%";
+        bindHotspotInteraction(calHotspot, () => {
+          downloadCalendarIcs(action);
+        });
+        hotspotLayer.appendChild(calHotspot);
+      }
+
+      function clearCountdownTimer() {
+        if (countdownTimerId !== null) {
+          clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+      }
+
+      function parseCountdownTargetMs(targetDate, targetTime) {
+        const dParts = String(targetDate || "2027-07-04").split("-").map(Number);
+        const tParts = String(targetTime || "18:00").split(":").map(Number);
+        return new Date(
+          dParts[0] || 2027,
+          (dParts[1] || 7) - 1,
+          dParts[2] || 4,
+          Number.isFinite(tParts[0]) ? tParts[0] : 18,
+          Number.isFinite(tParts[1]) ? tParts[1] : 0,
+          0
+        ).getTime();
+      }
+
+      function resolveCountdownFont(fontName) {
+        const name = String(fontName || "");
+        if (/vibes|script|calligraphy|beau|baroque|aurella|alex|allura|brittany/i.test(name)) {
+          return '"Great Vibes", "Brush Script MT", Georgia, cursive';
+        }
+        return '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      }
+
+      function formatCountdownUnit(key, diffSec) {
+        const days = Math.floor(diffSec / 86400);
+        const hours = Math.floor((diffSec % 86400) / 3600);
+        const minutes = Math.floor((diffSec % 3600) / 60);
+        const seconds = diffSec % 60;
+        if (key === "cd_days") return days + (days === 1 ? " day" : " days");
+        if (key === "cd_hours") return hours + (hours === 1 ? " hour" : " hours");
+        if (key === "cd_minutes") return minutes + (minutes === 1 ? " minute" : " minutes");
+        if (key === "cd_seconds") return seconds + (seconds === 1 ? " second" : " seconds");
+        return "";
+      }
+
+      function renderCountdownForCurrentPage() {
+        clearCountdownTimer();
+        if (!countdownLayer) return;
+        countdownLayer.innerHTML = "";
+        if (state !== "open" || !isBookletMode() || bookletBusy) return;
+
+        const cd = pageCountdownsByIndex[bookletIndex];
+        if (!cd || !Array.isArray(cd.slots) || !cd.slots.length) return;
+
+        const targetMs = parseCountdownTargetMs(cd.targetDate, cd.targetTime);
+        const slotEls = [];
+        cd.slots.forEach((slot) => {
+          if (!slot || !slot.key) return;
+          const el = document.createElement("div");
+          el.className = "im-cd-slot";
+          el.style.left = ((Number(slot.xRatio) || 0.5) * 100) + "%";
+          el.style.top = ((Number(slot.yRatio) || 0.5) * 100) + "%";
+          const ratio = Number(slot.fontSizeRatio) || 0.045;
+          el.style.fontSize = "calc(var(--im-card-w) * " + ratio.toFixed(4) + ")";
+          el.style.color = /^#[0-9a-fA-F]{6}$/.test(String(slot.colorHex || "")) ? slot.colorHex : "#FFFFFF";
+          el.style.fontFamily = resolveCountdownFont(slot.fontName);
+          countdownLayer.appendChild(el);
+          slotEls.push({ key: slot.key, el });
+        });
+
+        const tick = () => {
+          const diffSec = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+          slotEls.forEach(({ key, el }) => {
+            el.textContent = formatCountdownUnit(key, diffSec);
+          });
+        };
+        tick();
+        countdownTimerId = setInterval(tick, 1000);
+      }
+
+      function updateNavUi() {
+        const isOpen = state === "open";
+        stage.classList.toggle("interacted", hasInteracted);
+        if (state === "sealed") {
+          stepText.textContent = "Tap the wax seal to open your card";
+        } else if (state === "opening") {
+          stepText.textContent = "Opening your invitation...";
+        } else if (isOpen) {
+          const currentPos = isBookletMode() ? bookletIndex : step;
+          if (currentPos === 0) {
+            stepText.innerHTML = "<strong>Swipe</strong> or <strong>click</strong> to look inside";
+          } else {
+            stepText.innerHTML = "<strong>Swipe</strong> or <strong>click</strong> to turn page";
+          }
+        }
+        renderCountdownForCurrentPage();
+        renderHotspotsForCurrentPage();
+      }
+
+      function turnBookletPage(delta, markInteracted) {
+        if (state !== "open" || !isBookletMode() || bookletBusy) return;
+        if (markInteracted) hasInteracted = true;
+        const total = bookletPages.length;
+        const nextIndex = ((bookletIndex + delta) % total + total) % total;
+        if (bookletUnderImg) bookletUnderImg.src = bookletPages[nextIndex];
+        bookletBusy = true;
+        clearCountdownTimer();
+        if (countdownLayer) countdownLayer.innerHTML = "";
+        if (hotspotLayer) hotspotLayer.innerHTML = "";
+        if (bookletSheet) {
+          bookletSheet.classList.add("is-turning");
+          setTimeout(() => {
+            bookletIndex = nextIndex;
+            if (bookletTopImg) bookletTopImg.src = bookletPages[bookletIndex];
+            bookletSheet.style.transition = "none";
+            bookletSheet.classList.remove("is-turning");
+            bookletSheet.style.transform = "";
+            void bookletSheet.offsetWidth;
+            bookletSheet.style.transition = "";
+            bookletBusy = false;
+            updateNavUi();
+          }, 1020);
+        } else {
+          bookletIndex = nextIndex;
+          bookletBusy = false;
+          updateNavUi();
+        }
+      }
+
+      function setStep(next, markInteracted) {
+        if (state !== "open") return;
+        if (isBookletMode()) {
+          const delta = next > step ? 1 : -1;
+          turnBookletPage(delta, markInteracted);
+          return;
+        }
+        if (markInteracted) {
+          hasInteracted = true;
+        }
+        step = ((next % 4) + 4) % 4;
+        stage.classList.remove("step-0", "step-1", "step-2", "step-3");
+        stage.classList.add("step-" + step);
+        updateNavUi();
+      }
+
+      function resetToSealed() {
+        if (state === "loading") return;
+        clearTimers();
+        state = "sealed";
+        step = 0;
+        hasInteracted = false;
+        stage.classList.remove(
+          "is-loading",
+          "env-ready",
+          "seal-broken",
+          "flap-open",
+          "env-rising",
+          "card-emerging",
+          "card-front-stage",
+          "env-opened",
+          "interacted",
+          "step-0",
+          "step-1",
+          "step-2",
+          "step-3"
+        );
+        stage.classList.add("step-0");
+        void stage.offsetWidth;
+        updateNavUi();
+        timers.push(setTimeout(() => stage.classList.add("env-ready"), 60));
+      }
+
+      function openEnvelopeSequence() {
+        if (state !== "sealed") return;
+        clearTimers();
+        state = "opening";
+        updateNavUi();
+
+        stage.classList.add("seal-broken");
+
+        timers.push(setTimeout(() => {
+          stage.classList.add("flap-open");
+        }, 180));
+
+        timers.push(setTimeout(() => {
+          stage.classList.add("env-rising", "card-emerging");
+        }, 480));
+
+        timers.push(setTimeout(() => {
+          stage.classList.remove("card-emerging");
+          stage.classList.add("card-front-stage");
+        }, 1080));
+
+        timers.push(setTimeout(() => {
+          stage.classList.remove("card-front-stage", "env-rising");
+          stage.classList.add("env-opened");
+          state = "open";
+          setStep(0);
+        }, 1640));
+      }
+
+      function preloadImage(url) {
+        return new Promise((resolve) => {
+          if (!url) {
+            resolve(null);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = url;
+        });
+      }
+
+      function populateFallbackPages() {
+        document.getElementById("imInsideLeftFace").innerHTML =
+          '<div style="padding:24px;text-align:center;color:#64748b;font-size:13px;">Inside Left</div>';
+        document.getElementById("imInsideRightFace").innerHTML =
+          '<div style="padding:24px;text-align:center;"><h2 style="font-family:Georgia,serif;font-size:21px;margin:0 0 12px;color:#1e293b;">You\'re Invited!</h2><p style="font-size:13.5px;line-height:1.65;color:#475569;margin:0;">Open this invitation link from the Invitation Maker app.</p></div>';
+        document.getElementById("imBackFace").innerHTML =
+          '<div style="font-size:12px;font-weight:600;color:#94a3b8;">Invitation Card Maker</div>';
+      }
+
+      function showLoadError(msg) {
+        loaderText.textContent = msg;
+        const spinner = stage.querySelector(".im-spinner");
+        if (spinner) spinner.style.display = "none";
+        if (stepText) stepText.textContent = msg;
+      }
+
+      async function initViewer() {
+        const params = new URLSearchParams(window.location.search);
+        const cardId = (params.get("id") || "").trim();
+        activeCardId = cardId;
+
+        if (!cardId) {
+          document.getElementById("imFrontImg").src =
+            "https://invitation-card-maker-api.redixcloudflare.workers.dev/cards/wedding_card_1_preview.webp";
+          populateFallbackPages();
+          state = "ready";
+          resetToSealed();
+          return;
+        }
+
+        if (!/^[a-z0-9_-]{4,40}$/i.test(cardId)) {
+          showLoadError("Invalid invitation link.");
+          return;
+        }
+
+        try {
+          const base = SUPABASE_PUBLIC_BASE.replace(/\/+$/, "") + "/invites/" + encodeURIComponent(cardId);
+          const res = await fetch(base + "/card.json", { cache: "no-store" });
+          if (!res.ok) {
+            showLoadError("This invitation could not be found or has expired.");
+            return;
+          }
+          const data = await res.json();
+
+          const expiresMs = data.expiresAt ? Date.parse(data.expiresAt) : NaN;
+          if (Number.isFinite(expiresMs) && Date.now() > expiresMs) {
+            showLoadError("This invitation link has expired.");
+            return;
+          }
+
+          pageActionsByIndex = {};
+          const rawActions = Array.isArray(data.pageActions) ? data.pageActions : [];
+          rawActions.forEach((a) => {
+            if (a && typeof a.pageIndex === "number") {
+              pageActionsByIndex[a.pageIndex] = a;
+            }
+          });
+
+          pageCountdownsByIndex = {};
+          const rawCountdowns = Array.isArray(data.pageCountdowns) ? data.pageCountdowns : [];
+          rawCountdowns.forEach((cd) => {
+            if (cd && typeof cd.pageIndex === "number") {
+              pageCountdownsByIndex[cd.pageIndex] = cd;
+            }
+          });
+
+          const rawPages = Array.isArray(data.pages) ? data.pages.filter(Boolean).slice(0, 15) : [];
+          if (rawPages.length > 1) {
+            bookletPages = rawPages;
+            bookletIndex = 0;
+            stage.classList.add("is-booklet");
+            const firstImg = await preloadImage(rawPages[0]);
+            if (firstImg && firstImg.naturalWidth > 0 && firstImg.naturalHeight > 0) {
+              const aspect = (firstImg.naturalHeight / firstImg.naturalWidth).toFixed(4);
+              root.style.setProperty("--im-card-aspect", aspect);
+            }
+            document.getElementById("imFrontImg").src = rawPages[0];
+            if (bookletTopImg) bookletTopImg.src = rawPages[0];
+            if (bookletUnderImg) bookletUnderImg.src = rawPages[1];
+            rawPages.slice(1).forEach(preloadImage);
+          } else {
+            bookletPages = [];
+            stage.classList.remove("is-booklet");
+            const [loadedFront, loadedInL, loadedInR, loadedBack] = await Promise.all([
+              preloadImage(data.frontUrl),
+              preloadImage(data.insideLeftUrl),
+              preloadImage(data.insideRightUrl),
+              preloadImage(data.backUrl)
+            ]);
+
+            if (loadedFront && loadedFront.naturalWidth > 0 && loadedFront.naturalHeight > 0) {
+              const aspect = (loadedFront.naturalHeight / loadedFront.naturalWidth).toFixed(4);
+              root.style.setProperty("--im-card-aspect", aspect);
+              document.getElementById("imFrontImg").src = data.frontUrl;
+            }
+            if (loadedInL && data.insideLeftUrl) {
+              document.getElementById("imInsideLeftFace").innerHTML =
+                '<img class="im-face-img" src="' + data.insideLeftUrl + '" alt="Inside Left" />';
+            }
+            if (loadedInR && data.insideRightUrl) {
+              document.getElementById("imInsideRightFace").innerHTML =
+                '<img class="im-face-img" src="' + data.insideRightUrl + '" alt="Inside Right" />';
+            }
+            if (loadedBack && data.backUrl) {
+              document.getElementById("imBackFace").innerHTML =
+                '<img class="im-face-img" src="' + data.backUrl + '" alt="Back Cover" />';
+            }
+          }
+
+          if (data.title) document.getElementById("imHeaderTitle").textContent = data.title;
+          if (Number.isFinite(expiresMs)) {
+            const expLabel = new Date(expiresMs).toLocaleDateString(undefined, {
+              month: "short",
+              day: "numeric",
+              year: "numeric"
+            });
+            if (headerExpiry) {
+              headerExpiry.textContent = "Expires " + expLabel;
+              headerExpiry.classList.remove("is-hidden");
+            }
+          } else {
+            if (headerExpiry) headerExpiry.classList.add("is-hidden");
+          }
+
+          state = "ready";
+          resetToSealed();
+        } catch (_) {
+          showLoadError("Could not load invitation card. Please check your connection.");
+        }
+      }
+
+      waxSeal.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openEnvelopeSequence();
+      });
+
+      scene.addEventListener("click", () => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        if (state === "sealed") {
+          openEnvelopeSequence();
+        } else if (state === "open") {
+          setStep(step + 1, true);
+        }
+      });
+
+      let dragStartX = null;
+      let isDragging = false;
+      let currentDx = 0;
+
+      function getClientX(ev) {
+        if (ev.changedTouches && ev.changedTouches.length > 0) return ev.changedTouches[0].clientX;
+        if (ev.touches && ev.touches.length > 0) return ev.touches[0].clientX;
+        return ev.clientX;
+      }
+
+      function applyLiveDrag(dx) {
+        if (isBookletMode()) {
+          if (!bookletSheet || bookletBusy) return;
+          const cardW = rigEl ? (rigEl.getBoundingClientRect().width || 320) : 320;
+          const total = bookletPages.length;
+          const p = Math.min(1, Math.abs(dx) / Math.max(180, cardW * 0.85));
+          const nextIdx = dx < 0
+            ? (bookletIndex + 1) % total
+            : (bookletIndex - 1 + total) % total;
+          if (bookletUnderImg && bookletUnderImg.src !== bookletPages[nextIdx]) {
+            bookletUnderImg.src = bookletPages[nextIdx];
+          }
+          bookletSheet.style.transition = "none";
+          bookletSheet.style.transform = "rotateY(" + (-172 * p).toFixed(1) + "deg)";
+          return;
+        }
+        if (!rigEl || !leafLEl) return;
+        const cardW = rigEl.getBoundingClientRect().width || 320;
+        const progress = Math.max(-1, Math.min(1, dx / Math.max(200, cardW * 0.9)));
+        const mobile = window.innerWidth <= 640;
+
+        rigEl.style.transition = "none";
+        leafLEl.style.transition = "none";
+
+        if (step === 0 && progress < 0) {
+          const p = Math.min(1, -progress);
+          const angle = -174 * p;
+          const shiftX = (mobile ? 0.98 : 0.5) * cardW * p;
+          const tiltY = mobile ? 0 : -3 * p;
+          leafLEl.style.transform = "rotateY(" + angle.toFixed(1) + "deg)";
+          rigEl.style.transform = "translateX(" + shiftX.toFixed(1) + "px) rotateY(" + tiltY.toFixed(1) + "deg)";
+        } else if ((step === 1 || step === 2) && progress > 0) {
+          const p = Math.min(1, progress);
+          const angle = -174 * (1 - p);
+          const shiftX = (mobile ? (step === 1 ? 0.98 : 0) : 0.5) * cardW * (1 - p);
+          leafLEl.style.transform = "rotateY(" + angle.toFixed(1) + "deg)";
+          rigEl.style.transform = "translateX(" + shiftX.toFixed(1) + "px)";
+        } else if (step === 2 && progress < 0) {
+          const p = Math.min(1, -progress);
+          const rigY = mobile ? -180 * p : 4 - 184 * p;
+          const shiftX = mobile ? 0 : cardW * 0.5 * (1 - p);
+          const leafY = -172 * (1 - p);
+          leafLEl.style.transform = "rotateY(" + leafY.toFixed(1) + "deg)";
+          rigEl.style.transform = "translateX(" + shiftX.toFixed(1) + "px) rotateY(" + rigY.toFixed(1) + "deg)";
+        } else if (step === 3 && progress < 0) {
+          const p = Math.min(1, -progress);
+          rigEl.style.transform = "rotateY(" + (-180 * (1 - p)).toFixed(1) + "deg)";
+        }
+      }
+
+      function clearLiveDragStyles() {
+        if (bookletSheet) {
+          bookletSheet.style.transition = "";
+          bookletSheet.style.transform = "";
+        }
+        if (rigEl) {
+          rigEl.style.transition = "";
+          rigEl.style.transform = "";
+        }
+        if (leafLEl) {
+          leafLEl.style.transition = "";
+          leafLEl.style.transform = "";
+        }
+      }
+
+      function beginDrag(ev) {
+        if (state !== "open") return;
+        dragStartX = getClientX(ev);
+        currentDx = 0;
+        isDragging = true;
+      }
+
+      function moveDrag(ev) {
+        if (!isDragging || dragStartX === null || state !== "open") return;
+        currentDx = getClientX(ev) - dragStartX;
+        if (Math.abs(currentDx) > 8) {
+          if (ev.cancelable) ev.preventDefault();
+          applyLiveDrag(currentDx);
+        }
+      }
+
+      function endDrag() {
+        if (!isDragging || dragStartX === null) return;
+        const dx = currentDx;
+        isDragging = false;
+        dragStartX = null;
+        currentDx = 0;
+        if (Math.abs(dx) >= 34 && state === "open") {
+          suppressNextClick = true;
+          if (isBookletMode()) {
+            if (bookletSheet) bookletSheet.style.transition = "";
+            void stage.offsetWidth;
+            if (bookletSheet) bookletSheet.style.transform = "";
+            turnBookletPage(dx < 0 ? 1 : -1, true);
+            return;
+          }
+          const targetStep = dx < 0 ? step + 1 : step - 1;
+          if (rigEl) rigEl.style.transition = "";
+          if (leafLEl) leafLEl.style.transition = "";
+          void stage.offsetWidth;
+          if (rigEl) rigEl.style.transform = "";
+          if (leafLEl) leafLEl.style.transform = "";
+          setStep(targetStep, true);
+        } else {
+          clearLiveDragStyles();
+        }
+      }
+
+      scene.addEventListener("touchstart", beginDrag, { passive: true });
+      scene.addEventListener("touchmove", moveDrag, { passive: false });
+      scene.addEventListener("touchend", endDrag);
+      scene.addEventListener("touchcancel", endDrag);
+
+      scene.addEventListener("mousedown", beginDrag);
+      window.addEventListener("mousemove", moveDrag);
+      window.addEventListener("mouseup", endDrag);
+
+      initViewer();
+    })();
+  </script>
+</body>
+</html>

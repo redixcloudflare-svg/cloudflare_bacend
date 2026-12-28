@@ -16,7 +16,8 @@
     "DAILY_AI_CREDITS_FREE": "1",
     "SUPABASE_URL": "https://woytswnvwifaexuwvxuv.supabase.co",
     "SUPABASE_BUCKET": "ecard-invites",
-    "ECARD_VIEWER_BASE_URL": "https://invitationcardmakerpreview.blogspot.com/2026/12/blogger-ecard.html"
+    "ECARD_VIEWER_BASE_URL": "https://invitationcardmakerpreview.blogspot.com/2026/12/blogger-ecard.html",
+    "SUITE_VIEWER_BASE_URL": "https://invitation-card-maker-api.redixcloudflare.workers.dev/suite.html"
   },
   "d1_databases": [
     {
