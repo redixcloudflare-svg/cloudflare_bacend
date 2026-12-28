@@ -69,6 +69,26 @@
           "previewPath": "/cards/weddingsuite/page_4.webp",
           "backPath": "/cards/weddingsuite/page_4.webp",
           "defaultTextColor": "#4A2C2A",
+          "photoFrames": [
+            {
+              "xRatio": 0.498,
+              "yRatio": 0.251,
+              "widthRatio": 0.360,
+              "heightRatio": 0.255,
+              "shape": "round_rect",
+              "cornerRadiusDp": 6,
+              "placeholderLabel": "Groom Photo"
+            },
+            {
+              "xRatio": 0.500,
+              "yRatio": 0.748,
+              "widthRatio": 0.362,
+              "heightRatio": 0.258,
+              "shape": "round_rect",
+              "cornerRadiusDp": 6,
+              "placeholderLabel": "Bride Photo"
+            }
+          ],
           "textFields": [
             { "key": "groom_portrait_name", "text": "Irfan Malik", "xRatio": 0.5, "yRatio": 0.425, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" },
             { "key": "bride_portrait_name", "text": "Jameela Noor", "xRatio": 0.5, "yRatio": 0.922, "fontSizeSp": 22, "fontName": "Great Vibes Regular.ttf", "color": "#4A2C2A" }
@@ -201,9 +221,12 @@
           "backPath": "/cards/weddingsuite/page_13.webp",
           "defaultTextColor": "#4A2C2A",
           "textFields": [
-            { "key": "faq_1", "text": "What should I wear ?\nTraditional or formal evening attire\nis warmly welcomed for every event.", "xRatio": 0.5, "yRatio": 0.35, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
-            { "key": "faq_2", "text": "Can I bring my family ?\nYes, we would love to celebrate with\nyour family—kindly RSVP with guests.", "xRatio": 0.5, "yRatio": 0.594, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" },
-            { "key": "faq_3", "text": "Where do I park ?\nComplimentary guest & valet parking\nis available at the main entrance.", "xRatio": 0.5, "yRatio": 0.762, "fontSizeSp": 11.5, "fontName": "Montserrat Regular.ttf", "color": "#4A2C2A" }
+            { "key": "faq_1_q", "text": "What should I wear ?", "xRatio": 0.076, "yRatio": 0.365, "fontSizeSp": 15.5, "fontName": "Inter Bold.ttf", "color": "#4A2C2A", "align": "left" },
+            { "key": "faq_1_a", "text": "Festive traditional or formal attire in\npastel or jewel tones is warmly welcomed.", "xRatio": 0.076, "yRatio": 0.435, "fontSizeSp": 11, "fontName": "Inter Regular.ttf", "color": "#4A2C2A", "align": "left" },
+            { "key": "faq_2_q", "text": "Can I bring my family ?", "xRatio": 0.076, "yRatio": 0.548, "fontSizeSp": 15.5, "fontName": "Inter Bold.ttf", "color": "#4A2C2A", "align": "left" },
+            { "key": "faq_2_a", "text": "We would love to celebrate with your family—\nkindly RSVP with your guest count in advance.", "xRatio": 0.076, "yRatio": 0.618, "fontSizeSp": 11, "fontName": "Inter Regular.ttf", "color": "#4A2C2A", "align": "left" },
+            { "key": "faq_3_q", "text": "Where do I park ?", "xRatio": 0.076, "yRatio": 0.724, "fontSizeSp": 15.5, "fontName": "Inter Bold.ttf", "color": "#4A2C2A", "align": "left" },
+            { "key": "faq_3_a", "text": "Complimentary guest and valet parking will\nbe available right at the main entrance.", "xRatio": 0.076, "yRatio": 0.788, "fontSizeSp": 11, "fontName": "Inter Regular.ttf", "color": "#4A2C2A", "align": "left" }
           ]
         },
         {
