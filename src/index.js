@@ -19,8 +19,8 @@ const MAX_PAGE_SIZE = 50;
 const TEXT_ENCODER = new TextEncoder();
 
 const COMPOSITE_CATEGORY_MAP = {
-  trending_cloud: ["wedding_suites", "trending"],
-  trending: ["wedding_suites", "trending"],
+  trending_cloud: [/*"wedding_suites",*/ "trending"],
+  trending: [/*"wedding_suites", */"trending"],
   christmas: ["christmas_card"],
   baptism: ["baptism_card"],
   birthday_main: ["birthday_main", "birthday_card", "kids_birthday_card", "birthday_invites"],
@@ -30,9 +30,9 @@ const COMPOSITE_CATEGORY_MAP = {
   folded_birthday: ["folded_birthday_card"],
   birthday_invites: ["birthday_invites", "birthday_card", "birthday_main"],
   wedding_suites: ["wedding_suites"],
-  wedding_card: ["wedding_suites", "wedding_card"],
-  wedding_main: ["wedding_suites", "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
-  wedding: ["wedding_suites", "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
+  wedding_card: [/*"wedding_suites",*/ "wedding_card"],
+  wedding_main: [/*"wedding_suites",*/ "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
+  wedding: [/*"wedding_suites",*/ "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
   baby_main: ["baby_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
   birth_main: ["birth_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
   baby: ["baby_main", "babyshower_card", "baby_shower_card", "gender_reveal", "gender_reveal_card", "birth_card"],
