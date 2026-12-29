@@ -1,30 +1,28 @@
 {
   "version": 1,
   "updatedAt": "2026-12-29T02:15:00Z",
-  "category": "trending",
+  "category": "ramadan_card",
   "cards": [
     {
-      "id": "new_year_card_1",
-      "title": "New Year Eve Party",
-      "category": "new_year_card",
+      "id": "ramadan_card_1",
+      "title": "Aftar Party",
+      "category": "ramadan_card",
       "subCategory": "Party",
       "tags": ["new year", "eve", "party", "pink", "trending"],
       "isTrending": true,
       "isPremium": false,
-      "previewPath": "/cards/new_year_card_1_preview.webp",
-      "backPath": "/cards/new_year_card_1_back.webp",
+      "previewPath": "/cards/ramadan/ramadan_card_1_preview.webp",
+      "backPath": "/cards/ramadan/ramadan_card_1_back.webp",
       "width": 1440,
       "height": 2011,
-      "defaultTextColor": "#DC4E92",
-      "presetId": "new_year_eve_ribbon_tree",
+      "defaultTextColor": "#F0EFD4",
+      "presetId": "ramadan_card_id",
       "textFields": [
-        { "key": "title_top", "text": "NEW YEAR", "xRatio": 0.5, "yRatio": 0.35, "fontSizeSp": 37, "fontName": "Montserrat Bold.ttf", "color": "#D9923B" },
-        { "key": "title_sub", "text": "Eve party", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 37, "fontName": "Allura Regular.ttf", "color": "#E09C7F" },
-        { "key": "year", "text": "2027", "xRatio": 0.5, "yRatio": 0.58, "fontSizeSp": 54, "fontName": "Montserrat Bold.ttf", "color": "#DC4E92" },
-        { "key": "date", "text": "January 1", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 15, "fontName": "Montserrat Regular.ttf", "color": "#D4A392" },
-        { "key": "tagline", "text": "live music — Dinner — Celebration", "xRatio": 0.5, "yRatio": 0.727, "fontSizeSp": 8.5, "fontName": "Montserrat Regular.ttf", "color": "#FFFFFF" },
-        { "key": "venue", "text": "YOUR RESTAURANT,\n135 Green Street, Atlanta", "xRatio": 0.5, "yRatio": 0.895, "fontSizeSp": 12, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" },
-        { "key": "footer", "text": "yourwebsite.com", "xRatio": 0.5, "yRatio": 0.96, "fontSizeSp": 8, "fontName": "Montserrat Regular.ttf", "color": "#CFA294" }
+        { "key": "title_top", "text": "Iftar", "xRatio": 0.5, "yRatio": 0.25, "fontSizeSp": 96, "fontName": "Montserrat Bold.ttf", "color": "#F0EFD4" },
+        { "key": "title_sub", "text": "invitation", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 37, "fontName": "Montserrat Bold.ttf", "color": "#F0EFD4" },
+        { "key": "date", "text": "25 June Friday", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 15, "fontName": "Inter Regular.ttf", "color": "#F0EFD4" },
+        { "key": "time", "text": "Open 20:00", "xRatio": 0.5, "yRatio": 0.75, "fontSizeSp": 27, "fontName": "Inter Regular.ttf", "color": "#F0EFD4" },
+        { "key": "footer", "text": "www.moreinfo.com", "xRatio": 0.5, "yRatio": 0.96, "fontSizeSp": 17, "fontName": "Inter Regular.ttf", "color": "#F0EFD4" }
       ]
     }
   ]
