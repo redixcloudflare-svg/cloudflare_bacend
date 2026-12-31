@@ -56,7 +56,7 @@
       "subCategory": "Holiday",
       "tags": ["kwanzaa", "holiday", "candles", "celebration", "trending"],
       "isTrending": true,
-      "isPremium": false,
+      "isPremium": true,
       "previewPath": "/cards/trending_card_1_preview.webp",
       "backPath": "/cards/trending_card_1_back.webp",
       "width": 1440,

@@ -10,7 +10,7 @@
       "subCategory": "Animated",
       "tags": ["birthday", "animated", "confetti", "blue", "cute", "wish"],
       "isTrending": false,
-      "isPremium": false,
+      "isPremium": true,
       "isAnimated": true,
       "previewPath": "/cards/animatedcards/birthday_animated_card_1_preview.webp",
       "backPath": "/cards/animatedcards/birthday_animated_card_1_back.webp",

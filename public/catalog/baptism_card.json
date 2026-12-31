@@ -10,7 +10,7 @@
       "subCategory": "Floral",
       "tags": ["baptism", "christening", "floral", "wreath", "baby", "photo"],
       "isTrending": false,
-      "isPremium": false,
+      "isPremium": true,
       "previewPath": "/cards/baptism_card_1_preview.webp",
       "backPath": "/cards/baptism_card_1_back.webp",
       "width": 1440,
