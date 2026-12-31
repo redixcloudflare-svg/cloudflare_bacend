@@ -1,6 +1,42 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-24T11:40:00Z",
+  "version": 2,
+  "updatedAt": "2026-12-31T12:55:00Z",
   "category": "party_card",
-  "cards": []
+  "cards": [
+    {
+      "id": "cloud_party_landscape_1",
+      "title": "Warmest Wishes Floral",
+      "category": "party_card",
+      "subCategory": "Party",
+      "tags": ["party", "wishes", "floral", "gold", "cream", "landscape", "celebration"],
+      "isTrending": false,
+      "isPremium": false,
+      "previewPath": "/cards/landscape/landscape_card_1_preview.webp",
+      "backPath": "/cards/landscape/landscape_card_1_bg.webp",
+      "width": 2388,
+      "height": 1664,
+      "defaultTextColor": "#B59559",
+      "presetId": "party_warmest_wishes_landscape_1",
+      "textFields": [
+        {
+          "key": "title",
+          "text": "Warmest\nWishes",
+          "xRatio": 0.5,
+          "yRatio": 0.445,
+          "fontSizeSp": 34,
+          "fontName": "Great Vibes Regular.ttf",
+          "color": "#B59559"
+        },
+        {
+          "key": "subtitle",
+          "text": "MAY YOUR DAYS BE\nBRIGHT & JOYFUL",
+          "xRatio": 0.5,
+          "yRatio": 0.765,
+          "fontSizeSp": 11,
+          "fontName": "Alegreya Regular.ttf",
+          "color": "#977B48"
+        }
+      ]
+    }
+  ]
 }
