@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-29T02:15:00Z",
+  "version": 2,
+  "updatedAt": "2027-01-01T05:18:00Z",
   "category": "ramadan_card",
   "cards": [
     {
@@ -8,21 +8,21 @@
       "title": "Aftar Party",
       "category": "ramadan_card",
       "subCategory": "Party",
-      "tags": ["new year", "eve", "party", "pink", "trending"],
+      "tags": ["ramadan", "iftar", "aftar", "party", "invitation"],
       "isTrending": true,
       "isPremium": false,
       "previewPath": "/cards/ramadan/ramadan_card_1_preview.webp",
       "backPath": "/cards/ramadan/ramadan_card_1_back.webp",
       "width": 1440,
-      "height": 2011,
+      "height": 2008,
       "defaultTextColor": "#F0EFD4",
       "presetId": "ramadan_card_id",
       "textFields": [
-        { "key": "title_top", "text": "Iftar", "xRatio": 0.5, "yRatio": 0.25, "fontSizeSp": 96, "fontName": "Montserrat Bold.ttf", "color": "#F0EFD4" },
-        { "key": "title_sub", "text": "invitation", "xRatio": 0.5, "yRatio": 0.42, "fontSizeSp": 37, "fontName": "Montserrat Bold.ttf", "color": "#F0EFD4" },
-        { "key": "date", "text": "25 June Friday", "xRatio": 0.5, "yRatio": 0.675, "fontSizeSp": 15, "fontName": "Inter Regular.ttf", "color": "#F0EFD4" },
-        { "key": "time", "text": "Open 20:00", "xRatio": 0.5, "yRatio": 0.75, "fontSizeSp": 27, "fontName": "Inter Regular.ttf", "color": "#F0EFD4" },
-        { "key": "footer", "text": "www.moreinfo.com", "xRatio": 0.5, "yRatio": 0.96, "fontSizeSp": 17, "fontName": "Inter Regular.ttf", "color": "#F0EFD4" }
+        { "key": "title_top", "text": "Iftar", "xRatio": 0.5, "yRatio": 0.278, "fontSizeSp": 86, "fontName": "Yellowtail Regular.ttf", "color": "#F1EFD5" },
+        { "key": "title_sub", "text": "invitation", "xRatio": 0.5, "yRatio": 0.453, "fontSizeSp": 28, "fontName": "Lucida Calligraphy Italic.ttf", "color": "#F3EFD8" },
+        { "key": "date", "text": "25 June Friday", "xRatio": 0.5, "yRatio": 0.800, "fontSizeSp": 26, "fontName": "Inter Regular.ttf", "color": "#F4EDD9" },
+        { "key": "time", "text": "Open 20:00", "xRatio": 0.5, "yRatio": 0.868, "fontSizeSp": 26, "fontName": "Inter Regular.ttf", "color": "#F3EED9" },
+        { "key": "footer", "text": "www.moreinfo.com", "xRatio": 0.5, "yRatio": 0.942, "fontSizeSp": 18, "fontName": "Inter Regular.ttf", "color": "#F5EDDB" }
       ]
     }
   ]
