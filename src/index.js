@@ -29,7 +29,7 @@ const COMPOSITE_CATEGORY_MAP = {
   folded_birthday_card: ["folded_birthday_card"],
   folded_birthday: ["folded_birthday_card"],
   birthday_invites: ["birthday_invites", "birthday_card", "birthday_main"],
-  wedding_suites: ["wedding_suites"],
+//  wedding_suites: ["wedding_suites"],
   wedding_card: [/*"wedding_suites",*/ "wedding_card"],
   wedding_main: [/*"wedding_suites",*/ "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
   wedding: [/*"wedding_suites",*/ "wedding_main", "wedding_card", "engagement_card", "anniversary_card"],
